@@ -32,10 +32,7 @@ export default function Home() {
     <div className="home-container">
       
       <br />
-      {/* <div className="shelf-images">
-         <img src={"shelf.jpg"} alt="the image not found" className="shelf1" />
-        <img src={"shalf3.jpg"} alt="the image not found" className="shelf2" />
-      </div> */}
+    
       
   
       <marquee behavour="alternate"  width="80%" direction="left">
@@ -57,20 +54,20 @@ export default function Home() {
             
   <button className="button1">
     
-  <h1>holy bible books</h1>
+  <h1 className="booklname">holy bible books</h1>
     
   </button>
 </Link>
  <Link to="/academic">
  <button className="button2">
-   <h1>accademic books</h1>
+   <h1 className="booklname">accademic books</h1>
    
     
   </button>
 </Link>
  <Link to="/books">
  <button className="button3">
-   <h1>fiction book</h1>
+   <h1 className="booklname">fiction book</h1>
     
     
   </button>
