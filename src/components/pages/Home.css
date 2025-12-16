@@ -1,0 +1,146 @@
+body {
+  background-color: rgba(0%, 15%, 52%, 0.2);
+  margin: 0;
+  padding: 0;
+}
+
+.home-container {
+  background-image: url("/shelf.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: blue;
+  padding: 20px;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  background-color: black;
+}
+
+.home-container h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.home-container p {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.home-container pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+.slogan {
+  color: red;
+  text-align: center;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  .home-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .home-container pre {
+    font-size: 0.9rem;
+  }
+
+  .slogan {
+    font-size: 0.9rem;
+  }
+}
+
+.button1 {
+  width: 300px;
+  height: 250px;
+  margin-left: 20px;
+  border-radius: 10px;
+  box-shadow: 5px 5px lightpink;
+  background-image: url("/bibleimage.png");
+  transition: 0.3s ease-in;
+  border: none;
+}
+
+.button1:hover {
+  transform: scale(1.02);
+  background-color: lightblue;
+}
+
+.button2 {
+  width: 300px;
+  height: 250px;
+  margin-left: 20px;
+  border-radius: 10px;
+  box-shadow: 5px 5px lightpink;
+  background-color: darkgreen;
+  transition: 0.3s ease-in;
+  border: none;
+}
+
+.button2:hover {
+  transform: scale(1.02);
+  background-color: darkgreen;
+}
+
+.button3 {
+  width: 300px;
+  height: 250px;
+  margin-left: 20px;
+  border-radius: 10px;
+  box-shadow: 5px 5px lightpink;
+  background-color: darkslateblue;
+  transition: 0.3s ease-in;
+  border: none;
+}
+
+.button3:hover {
+  transform: scale(1.02);
+  background-color: darkslateblue;
+}
+
+img {
+  margin-top: -18px;
+  margin-left: -9px;
+}
+.bookimage {
+  display: inline;
+}
+p {
+  margin-top: 150px;
+  margin-left: 60px;
+}
+.shelf-images {
+  margin-left: 10%;
+  display: inline;
+}
+h1 {
+  margin-top: 5%;
+}
+
+img {
+  width: 300px;
+  height: 300px;
+  margin-left: 3%;
+  transition: 0.5s ease-in;
+  border-radius: s10px;
+}
+
+img:hover {
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+h2 {
+  margin-left: 10%;
+}
+.main-topic {
+  margin-left: -120px;
+  margin-top: 0px;
+  text-align: center;
+}

@@ -1,0 +1,90 @@
+.payment-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+  padding: 20px;
+}
+
+.payment-card {
+  background: #0f3460;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 400px;
+}
+
+.book-info {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.book-info h2 {
+  margin-bottom: 10px;
+  color: #e94560;
+}
+
+.book-desc {
+  font-size: 0.95rem;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+.book-price {
+  font-weight: bold;
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.payment-card h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+form label {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+form input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 12px;
+  background: #e94560;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.pay-btn:hover {
+  background: #ff2e63;
+  transform: scale(1.03);
+}
+
+.pay-btn:active {
+  transform: scale(0.98);
+}

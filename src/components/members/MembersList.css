@@ -1,0 +1,10 @@
+.members-list {
+
+  list-style: none;
+  padding: 0;
+  min-height: 100vh;
+}
+.members-list li {
+  padding: 0.5rem;
+  border-bottom: 1px solid #ccc;
+}

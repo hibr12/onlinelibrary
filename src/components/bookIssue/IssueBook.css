@@ -1,0 +1,38 @@
+.issue-form {
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  min-height: 100vh;
+  margin: 1rem auto;
+  background-color: lightgray;
+}
+.issue-form input, .issue-form button {
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+}
+.issue-form button {
+  background: #203a43;
+  color: white;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10%;
+}
+button{
+  width: 320px;
+  border-radius: 5px;
+  transition: 0.4s ease-in;
+}
+button:hover{
+  background-color: lightseagreen;
+}
+
+.input1{
+  width: 420px;
+  margin-left: 100px;
+  border-radius: 10px;
+}
+.submit1{
+  border-radius: 30px;
+}
