@@ -50,33 +50,42 @@
 }
 .library-search {
   display: flex;
+  align-items: center;
   margin-left: auto;
   min-width: 0;
+  min-height: 2.65rem;
   width: min(100%, 15rem);
-  border: 1px solid var(--border);
-  background: #f7f8f6;
-  border-radius: .5rem;
+  padding-right: .25rem;
+  background: #eff3ee;
+  border-radius: 999px;
 }
+.library-search:has(input:focus-visible) { outline: 2px solid #23755a; outline-offset: 3px; }
 .library-search input {
+  appearance: none;
   min-width: 0;
   width: 100%;
-  padding: .65rem .25rem .65rem .75rem;
+  padding: .65rem .35rem .65rem 1rem;
   border: 0;
+  border-radius: inherit;
   background: transparent;
   color: var(--ink);
   font-size: .85rem;
 }
+.library-search input:focus-visible { outline: 0; }
 .library-search button {
   display: grid;
   place-items: center;
-  padding-inline: .75rem;
+  flex: 0 0 2.1rem;
+  height: 2.1rem;
+  padding: 0;
   border: 0;
-  border-radius: .45rem;
+  border-radius: 50%;
   color: var(--green);
   background: transparent;
   cursor: pointer;
 }
-.library-search button:hover { background: var(--tint); }
+.library-search button:hover { background: #dbe7dc; }
+.library-search button:focus-visible { outline-offset: -2px; }
 .account-action { white-space: nowrap; flex-shrink: 0; }
 .header-error { color: #8b251d; margin: 0 var(--gutter) .7rem; }
 
