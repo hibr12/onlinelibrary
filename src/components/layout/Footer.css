@@ -1,21 +1,15 @@
-.footer {
-  padding: 1rem;
-  background: #2c5364;
-  color: white;
-  text-align: center;
-}
-
-.footer .booklist2 {
+.footer { background: #eaf0e9; border-top: 1px solid var(--border); }
+.footer-inner {
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin: auto;
+  padding: 1.6rem var(--gutter);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 2rem;
 }
-
-.footer a {
-  color: white;
-}
-
-.footer p {
-  margin: 0.5rem 0 0;
-}
+.footer .booklist2 { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; }
+.footer .booklist2 a { text-decoration: none; font-size: .88rem; }
+.footer .booklist2 a:hover { text-decoration: underline; }
+.footer p { color: var(--muted); font-size: .8rem; }

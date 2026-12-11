@@ -43,8 +43,9 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Header account={account} onAccount={updateAccount} />
-      <main className="library-main">
+      <main id="main-content" className="library-main" tabIndex={-1}>
         {sessionError && <p role="alert">{sessionError}</p>}
         <Routes>
           <Route path="/" element={<Home />} />

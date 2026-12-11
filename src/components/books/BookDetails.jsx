@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { FiArrowUpRight, FiBookOpen } from "react-icons/fi";
 import { catalog } from "../../catalog";
 import NotFound from "../pages/NotFound";
 
@@ -8,12 +9,18 @@ export default function BookDetails() {
   if (!book) return <NotFound />;
 
   return (
-    <section className="workflow">
-      <h1>{book.title}</h1>
-      <img src={book.cover} alt={`Cover of ${book.title}`} width="180" />
-      <p>{[book.author, book.category].filter(Boolean).join(" · ")}</p>
-      <p><a href={book.url} target="_blank" rel="noreferrer">Open source</a></p>
-      <Link to={`/issue?book=${encodeURIComponent(book.id)}`}>Loan book</Link>
+    <section className="book-details">
+      <figure className="details-cover"><img src={book.cover} alt={`Cover of ${book.title}`} /></figure>
+      <div className="details-body">
+        <span className="book-category">{book.category}</span>
+        <h1>{book.title}</h1>
+        {book.author && <p>{book.author}</p>}
+        <div className="details-actions">
+          <Link className="button button-primary" to={`/issue?book=${encodeURIComponent(book.id)}`}><FiBookOpen aria-hidden="true" /> Loan book</Link>
+          <a className="button button-outline" href={book.url} target="_blank" rel="noreferrer">Open source <FiArrowUpRight aria-hidden="true" /></a>
+        </div>
+        <Link className="text-action" to="/search">Back to catalog</Link>
+      </div>
     </section>
   );
 }

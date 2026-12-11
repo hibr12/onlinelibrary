@@ -1,57 +1,47 @@
-.library-home {
-  max-width: 76rem;
-  margin: auto;
-}
-
-.home-container {
+.library-hero {
   display: grid;
-  align-items: end;
-  min-height: clamp(10rem, 36vw, 24rem);
-  border-radius: 0.6rem;
-  background: #203a43 url("/shelf.jpg") center / cover no-repeat;
+  align-items: center;
+  min-height: clamp(21rem, 37vw, 29rem);
+  overflow: hidden;
+  border-radius: 1.15rem;
+  color: #fff;
+  background: linear-gradient(90deg, #112d24 0%, #122d23e8 31%, #142d2482 60%, #10261b20 100%),
+    #173126 url("/library-hero.webp") center / cover no-repeat;
 }
-
-.slogan {
-  margin: 0;
-  padding: 1rem;
-  background: rgba(15, 24, 32, 0.85);
-  color: white;
-  text-align: center;
+.hero-content { max-width: 41rem; padding: clamp(1.6rem, 5.2vw, 4.5rem); }
+.hero-content h1 { font-size: clamp(2.9rem, 6.4vw, 5.25rem); line-height: .99; }
+.hero-content p { margin: 1.25rem 0 1.65rem; max-width: 28rem; color: #e4eae4; font-size: clamp(.94rem, 1.6vw, 1.08rem); }
+.home-section { margin-top: clamp(2.1rem, 4vw, 3.3rem); }
+.home-section h2, .page-heading h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: .55rem 1rem; flex-wrap: wrap; }
+.collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.collection-card {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  padding: 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
 }
-
-.bookimage {
+.collection-card:hover { border-color: #72917d; background: #fcfdfb; }
+.collection-icon {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 1rem;
-}
-
-.bookimage a {
-  display: grid;
+  flex: 0 0 2.55rem;
+  height: 2.55rem;
   place-items: center;
-  min-height: 7rem;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  background: #203a43;
-  color: white;
-  font-size: 1.25rem;
+  color: var(--green);
+  border-radius: .55rem;
+  background: var(--tint);
 }
+.collection-card h3 { font-size: .98rem; }
+.collection-card p { margin-top: .25rem; color: var(--muted); font-size: .79rem; line-height: 1.4; }
+.collection-arrow { margin-left: auto; color: var(--green); }
+.home-section .books-container { margin-top: 1rem; }
 
-.bookimage .button1 {
-  background: linear-gradient(#18282dbb, #18282dbb), url("/bibleimage.png") center / cover;
-}
-
-.bookimage .button2 {
-  background: #285039;
-}
-
-.bookimage .button3 {
-  background: #3e3b62;
-}
-
-.upcoming-images img {
-  width: min(15rem, 100%);
-  aspect-ratio: 1;
-  object-fit: cover;
-  margin: 0.4rem;
-  border-radius: 0.5rem;
+@media (max-width: 720px) {
+  .collection-grid { grid-template-columns: 1fr; gap: .55rem; }
+  .library-hero { background-position: 64% center; }
 }

@@ -1,8 +1,16 @@
 import { Link, useSearchParams } from "react-router-dom";
+import { FiSearch } from "react-icons/fi";
 import { catalog } from "../../catalog";
-import "./BooksList.css";
+import BookTile from "./BookTile";
 
-export default function BooksList({ category, heading = "Search books" }) {
+const filters = [
+  ["All books", "/search"],
+  ["Fiction", "/books"],
+  ["Academic", "/academic"],
+  ["Religious", "/religious"],
+];
+
+export default function BooksList({ category, heading = "Library catalog" }) {
   const [params] = useSearchParams();
   const query = (params.get("q") ?? "").trim();
   const terms = query.toLowerCase().split(/\s+/);
@@ -12,24 +20,32 @@ export default function BooksList({ category, heading = "Search books" }) {
   });
 
   return (
-    <>
-      <h1>{heading}</h1>
-      {query && <p>Results for “{query}”</p>}
-      {!books.length && <p>No books match your search. <Link to="/search">Browse all books</Link></p>}
-      <div className="books-container">
-        {books.map((book) => (
-          <article key={book.id} className="book-card" style={{ backgroundImage: `url("${book.cover}")` }}>
-            <div className="overlay">
-              <h3><Link to={`/books/${book.id}`}>{book.title}</Link></h3>
-              {book.author && <p>{book.author}</p>}
-              <div className="catalog-actions">
-                <a href={book.url} target="_blank" rel="noreferrer">Open source</a>
-                <Link to={`/issue?book=${encodeURIComponent(book.id)}`}>Loan book</Link>
-              </div>
-            </div>
-          </article>
-        ))}
+    <section className="catalog-page">
+      <div className="page-heading">
+        <h1>{heading}</h1>
+        <p>{query ? `Results for “${query}”` : "Browse the collection and find your next read."}</p>
       </div>
-    </>
+      <div className="catalog-toolbar">
+        <nav className="catalog-filters" aria-label="Filter by collection">
+          {filters.map(([label, to]) => {
+            const current = label === (category ?? "All books");
+            return <Link aria-current={current ? "page" : undefined} key={to}
+              to={query ? `${to}?${new URLSearchParams({ q: query })}` : to}>{label}</Link>;
+          })}
+        </nav>
+        <span className="result-count">{books.length} {books.length === 1 ? "book" : "books"}</span>
+      </div>
+      {books.length ? (
+        <div className="books-container">
+          {books.map((book) => <BookTile book={book} key={book.id} />)}
+        </div>
+      ) : (
+        <div className="catalog-empty">
+          <FiSearch aria-hidden="true" />
+          <h2>No books match your search.</h2>
+          <Link className="button button-primary" to="/search">Browse all books</Link>
+        </div>
+      )}
+    </section>
   );
 }
