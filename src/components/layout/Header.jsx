@@ -1,43 +1,55 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { FaSearch } from "react-icons/fa";
+import { libraryApi } from "../../libraryApi";
 import "./Header.css";
-import { FaHome, FaSignInAlt, FaUserPlus, FaBook, FaUsers, FaArrowRight, FaArrowLeft } from "react-icons/fa";
-export default function Header({ title = "HIBR Library" }) {
 
-  const [active,setactive]=useState(false);
+export default function Header({ account, onAccount }) {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const toggleSearch=()=>{
-    setactive(!active);
-  };
+  function search(event) {
+    event.preventDefault();
+    const query = new FormData(event.currentTarget).get("q").trim();
+    navigate(query ? `/search?${new URLSearchParams({ q: query })}` : "/search");
+  }
+
+  async function logout() {
+    setError("");
+    setBusy(true);
+    try {
+      await libraryApi("logout", {});
+      onAccount(null);
+      navigate("/");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <header className="header">
-      <h1 className="logo">{title}</h1>
-
-       <div className={`search-bar-container ${active ? "active" : ""}`} >
-    <img src="https://cdn4.iconfinder.com/data/icons/linecon/512/find-512.png" alt="Search Icon search icon not found" className="search-icon" onClick={toggleSearch}/> 
-    <input type="text" className="input" placeholder="search..."/>
-    <img className="mic-icon" src="https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-25-512.png" alt="mic icon not found" onClick={toggleSearch}/>
-  </div>
-  
-    {/* const searchBarContainer=document.querySelector(".search-bar-container");
-    const SearchIcon=document.querySelector(".search-icon");
-    SearchIcon.addEventListener("click",()=>{
-    searchBarContainer.classList.toggle("active");
-    }); */}
- 
-
-      <nav className="nav">
+      <Link className="logo" to="/">📚 HIBR Library</Link>
+      <form className="library-search" onSubmit={search} role="search">
+        <input name="q" type="search" aria-label="Search books" placeholder="Search books" />
+        <button type="submit" aria-label="Search"><FaSearch aria-hidden="true" /></button>
+      </form>
+      <nav className="nav" aria-label="Main navigation">
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/issue">loan-Book</a></li>
-          <li><a href="/return">return-Book</a></li>
-          <li><a href="/login">Login</a></li>
-          <li><a href="/payment">pay</a></li>
-          
-          
+          <li><NavLink to="/">Home</NavLink></li>
+          <li><NavLink to="/issue">Loan book</NavLink></li>
+          <li><NavLink to="/return">Return book</NavLink></li>
+          {account ? (
+            <>
+              <li><NavLink to="/loans">My loans</NavLink></li>
+              <li><button type="button" onClick={logout} disabled={busy}>Log out</button></li>
+            </>
+          ) : <li><NavLink to="/login">Log in</NavLink></li>}
         </ul>
       </nav>
+      {error && <p role="alert">{error}</p>}
     </header>
   );
 }
-
-

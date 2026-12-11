@@ -1,62 +1,43 @@
-import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import "./PaymentPage.css";
+import { useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { catalog } from "../../catalog";
+import { libraryApi } from "../../libraryApi";
 
-function PaymentPage() {
-  const location = useLocation();
+export default function PaymentPage() {
+  const [params] = useSearchParams();
+  const book = catalog.find((entry) => entry.id === params.get("book"));
   const navigate = useNavigate();
-  const book = location.state?.book;
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    cardNumber: "",
-    expiryDate: "",
-    cvv: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-   
-    navigate("/", { state: { book, formData } });
-  };
+  async function submit(event) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setError("");
+    try {
+      await libraryApi("loans", { ...data, book: book.id });
+      navigate("/loans", { replace: true, state: { message: `Loan confirmed for ${book.title}.` } });
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <div className="payment-container">
-      <div className="payment-card">
-        <div className="book-info">
-          <h2>{book?.title}</h2>
-          <p className="book-desc">{book?.info}</p>
-          <p className="book-price"> Price: {book?.price} Birr</p>
-        </div>
-
-        <h3> Secure Payment</h3>
-        <form onSubmit={handleSubmit}>
-          <label>
-            book tittle
-            <input type="text" name="name" value={formData.name} onChange={handleChange} required />
-          </label>
-
-          <label>
-            Card Number
-            <input type="number" name="cardNumber" value={formData.cardNumber} onChange={handleChange} maxLength="16" required />
-          </label>
-
-           <label>
-              return Date
-              <input type="Date" name="expiryDate" placeholder="DD/MM/YY" value={formData.expiryDate} onChange={handleChange} required />
-            </label>
-
-          <button type="submit" className="pay-btn">
-            Pay {book?.price} Birr
-          </button>
+    <section className="workflow">
+      <h1>Demo checkout</h1>
+      <p>Demo loans are free. No payment is collected.</p>
+      {book ? (
+        <form onSubmit={submit}>
+          <h2>{book.title}</h2>
+          <label>Return date <input type="date" name="return date" min={new Date().toISOString().slice(0, 10)} required /></label>
+          {error && <p role="alert">{error}</p>}
+          <button disabled={busy}>Confirm loan</button>
+          <Link to={`/issue?book=${encodeURIComponent(book.id)}`}>Choose a different book</Link>
         </form>
-      </div>
-    </div>
+      ) : <Link to="/issue">Choose a book to continue</Link>}
+    </section>
   );
 }
-
-export default PaymentPage;

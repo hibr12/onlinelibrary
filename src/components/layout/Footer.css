@@ -1,44 +1,21 @@
-body,html{
-  margin: 0;
-  padding: 0;
-  height: 100%;
- 
-}
 .footer {
+  padding: 1rem;
   background: #2c5364;
   color: white;
-  /* padding-bottom: 4rem; */
   text-align: center;
 }
 
- .footer p {
-  margin: 0.5rem 0;
+.footer .booklist2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
 }
 
-.social-links {
-  margin-top: 0.5rem;
-} 
-
-.social-links a {
+.footer a {
   color: white;
-  margin: 0 0.5rem;
-  font-size: 1.4rem;
-  transition: color 0.3s ease;
 }
 
-.social-links a:hover {
-  color: #f9d342; /* highlight color */
+.footer p {
+  margin: 0.5rem 0 0;
 }
-
-
-.booklist2 a{
-  display: block;
-  color: white;
-  text-decoration: none;
-}
-.aboutus a{
-  display: block;
-  color: white;
-  text-decoration: none;
-}
-

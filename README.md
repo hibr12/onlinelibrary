@@ -1,16 +1,14 @@
-# React + Vite
+# Hibr Library
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Use Node.js 24 and npm.
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Vite serves the React application and its same-origin library API. For a local check of the production bundle, run `npm run build` followed by `npm run preview`. Run `npm run lint` to check the frontend source.
 
-## React Compiler
+The SQLite database is created at `.library-data/library.sqlite`. Set `HIBR_DATABASE` to use a different database file. Keep the database on persistent storage if account and loan records need to survive a move or redeploy.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Browse or search the catalog without signing in. Register to borrow and return books, and keep the recovery code shown at registration to reset your password. Checkout records a free demo loan and the requested return date. Book sources open on external sites.

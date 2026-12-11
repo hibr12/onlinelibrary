@@ -1,1 +1,69 @@
-@import "~@fortawesome/fontawesome-free/css/all.min.css";
+.library-main {
+  padding: 1rem;
+}
+
+.workflow {
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #bac9cd;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #18282d;
+}
+
+.workflow form, .workflow label, .workflow-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.workflow form {
+  gap: 1rem;
+}
+
+.workflow input, .workflow select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #6e7d81;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+.workflow button {
+  justify-self: start;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 0.3rem;
+  background: #203a43;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.workflow button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.workflow [role="alert"] {
+  color: #9b1b20;
+}
+
+.recovery-code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.loan-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.loan-list li {
+  border-bottom: 1px solid #bac9cd;
+  padding-bottom: 1rem;
+}

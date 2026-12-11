@@ -1,40 +1,35 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import "./IssueBook.css";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { catalog } from "../../catalog";
 
-export default function IssueBook({ onIssue = () => {} }) {
-  const [book, setBook] = useState("");
-  const [member, setMember] = useState("");
+export default function IssueBook() {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onIssue({ book, member });
-  };
+  function submit(event) {
+    event.preventDefault();
+    const book = new FormData(event.currentTarget).get("book");
+    navigate(`/payment?book=${encodeURIComponent(book)}`);
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="issue-form">
-      <h2>Loan Book</h2>
-      <input 
-      className="input1"
-        type="text"
-        placeholder=" your name"
-        value={book}
-        onChange={(e) => setBook(e.target.value)}
-        required
-      />
-      <input
-      className="input1"
-        type="email"
-        placeholder="your email"
-        value={member}
-        onChange={(e) => setMember(e.target.value)}
-        required
-        
-      />
-      
-      <Link to="/payment"><button className="submit1" type="submit">loan</button></Link>
-      
-      
-    </form>
+    <section className="workflow">
+      <h1>Loan a book</h1>
+      <form onSubmit={submit}>
+        <div className="workflow-field">
+          <label htmlFor="loan-book">Book</label>
+          <select id="loan-book" name="book" key={params.get("book")} defaultValue={params.get("book") ?? ""} required>
+            <option value="">Choose a book</option>
+            {["Fiction", "Religious", "Academic"].map((category) => (
+              <optgroup key={category} label={category}>
+                {catalog.filter((book) => book.category === category).map((book) => (
+                  <option key={book.id} value={book.id}>{book.title}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <button>Continue to checkout</button>
+      </form>
+    </section>
   );
 }

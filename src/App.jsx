@@ -1,52 +1,71 @@
-
-import React from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Login from "./components/authentication/Login";
 import Register from "./components/authentication/Register";
+import ForgotPassword from "./components/authentication/ForgotPassword";
+import PrivateRoute from "./components/authentication/PrivateRoute";
 import BookCard from "./components/books/BookCard";
+import BooksList from "./components/books/BooksList";
+import BookDetails from "./components/books/BookDetails";
 import PaymentPage from "./components/books/PaymentPage";
 import IssueBook from "./components/bookIssue/IssueBook";
 import ReturnBook from "./components/bookIssue/ReturnBook";
+import IssuedBooksList from "./components/bookIssue/IssuedBooksList";
 import Home from "./components/pages/Home";
+import NotFound from "./components/pages/NotFound";
 import ReligousBooks from "./components/books/ReligousBooks";
 import AcademicBooks from "./components/books/AcademicBooks";
-
+import { libraryApi } from "./libraryApi";
+import "./App.css";
 
 export default function App() {
-    
+  const [account, setAccount] = useState();
+  const [sessionError, setSessionError] = useState("");
 
-   let  handleLogin = (data) => console.log("Login data:", data);
-   let handleRegister = (data) => console.log("Register data:", data);
-   let handleIssue = (data) => console.log("Issue book:", data);
-   let handleReturn = (book) => console.log("Return book:", book);
+  useEffect(() => {
+    let active = true;
+    libraryApi("session").then(({ account }) => {
+      if (active) setAccount(account);
+    }).catch(() => {
+      if (!active) return;
+      setAccount(null);
+      setSessionError("The library could not load your session. Reload the page to retry.");
+    });
+    return () => { active = false; };
+  }, []);
+
+  function updateAccount(account) {
+    setAccount(account);
+    setSessionError("");
+  }
 
   return (
-    <Router>
-      <Header title="📚 HIBR Library" />
-
-      
-      <main style={{ padding: "1rem" }}>
+    <BrowserRouter>
+      <Header account={account} onAccount={updateAccount} />
+      <main className="library-main">
+        {sessionError && <p role="alert">{sessionError}</p>}
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login onLogin={handleLogin} />} /> 
-          <Route path="/register" element={<Register onRegister={handleRegister} />} />
+          <Route path="/login" element={<Login onAccount={updateAccount} />} />
+          <Route path="/register" element={<Register onAccount={updateAccount} />} />
+          <Route path="/forgot-password" element={<ForgotPassword onAccount={updateAccount} />} />
           <Route path="/books" element={<BookCard />} />
-          <Route path="/issue" element={<IssueBook  onIssue={handleIssue}/>} />
-          <Route path="/return" element={<ReturnBook onReturn={handleReturn} />} />
-          <Route path="/payment" element={<PaymentPage />} />
+          <Route path="/books/:id" element={<BookDetails />} />
+          <Route path="/search" element={<BooksList />} />
           <Route path="/religious" element={<ReligousBooks />} />
           <Route path="/academic" element={<AcademicBooks />} />
-           
+          <Route element={<PrivateRoute account={account} />}>
+            <Route path="/issue" element={<IssueBook />} />
+            <Route path="/return" element={<ReturnBook />} />
+            <Route path="/payment" element={<PaymentPage />} />
+            <Route path="/loans" element={<IssuedBooksList />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-
-      <Footer text="© 2025 Hibr library - Built by Hibru    all rights are reserved!!! " />
-    </Router>
+      <Footer />
+    </BrowserRouter>
   );
 }
-
-
-
-
