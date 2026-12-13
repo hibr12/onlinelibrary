@@ -40,3 +40,15 @@ test("restoration resumes checkout immediately", async t => {
   await staff("staff/restore", { member: id });
   await member.request("loans", checkout);
 });
+
+test("suspension permits existing loans to be returned", async t => {
+  const { reader, librarian } = await library(t);
+  const staff = await librarian();
+  const member = await reader();
+  const { members } = await staff("staff/members");
+  const id = members.find(m => m.email === member.credentials.email).id;
+  await member.request("loans", checkout);
+  await staff("staff/suspend", { member: id });
+  const [loan] = (await member.request("loans")).loans;
+  await member.request("loans/" + loan.id + "/return", {});
+});
