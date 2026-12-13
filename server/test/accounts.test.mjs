@@ -31,3 +31,16 @@ test("invalid passwords cannot start sessions", async t => {
   await guest("login", { ...credentials, password: "wrong" }, 401);
   assert.equal((await guest("session")).account, null);
 });
+
+test("reset rotates the recovery code and revokes all sessions", async t => {
+  const { reader, browser } = await library(t);
+  const { credentials, recoveryCode, request } = await reader();
+  const second = browser();
+  await second("login", credentials);
+  const reset = { ...credentials, password: "changed-password", "recovery code": recoveryCode };
+  assert.notEqual((await request("reset", reset)).recoveryCode, recoveryCode);
+  assert.equal((await second("session")).account, null);
+  await request("reset", reset, 400);
+  await request("login", credentials, 401);
+  await request("login", reset);
+});
