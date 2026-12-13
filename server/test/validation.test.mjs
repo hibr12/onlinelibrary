@@ -128,3 +128,4 @@ reject("reviews/remove", "non-numeric review id", { review: "1", reason: "Spam" 
 reject("reviews/report", "missing review id", { review: undefined, reason: "Spam" });
 reject("reviews/report", "negative review id", { review: -1, reason: "Spam" });
 reject("reviews/report", "zero review id", { review: 0, reason: "Spam" });
+reject("reviews/report", "fractional review id", { review: 1.5, reason: "Spam" });
