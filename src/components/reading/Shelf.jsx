@@ -8,11 +8,12 @@ const sections = {
   favorites: "Favorites",
   history: "Returned books",
   journal: "Reading journal",
+  reviews: "My reviews",
   picks: "For you",
 };
 
 function Collection({ tab }) {
-  const state = useResource("reading/" + tab);
+  const state = useResource(tab === "reviews" ? "reviews/mine" : "reading/" + tab);
   const rows = state.data?.[tab];
   return <>
     <Feedback state={state} />
@@ -22,6 +23,7 @@ function Collection({ tab }) {
         <div><Link to={"/books/" + row.bookId}>{row.title}</Link>
           {row.returnedAt && <p>Returned {new Date(row.returnedAt).toLocaleDateString()}</p>}
           {row.category && <p>{row.category}</p>}
+          {row.rating && <p>{row.rating} / 5 · {row.body}</p>}
         </div>
         {tab === "favorites" && <button disabled={state.busy} onClick={() =>
           state.submit("reading/unsave", { book: row.bookId }, "Removed from favorites.")}>Remove</button>}
