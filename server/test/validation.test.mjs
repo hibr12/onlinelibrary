@@ -45,3 +45,4 @@ reject("staff/edit", "parent directory covers", { ...book, cover: "/../private.p
 reject("staff/edit", "inline cover markup", { ...book, cover: "data:image/svg+xml,test" });
 reject("staff/edit", "missing source", { ...book, url: undefined });
 reject("staff/edit", "missing book identifier", { ...book, book: undefined });
+reject("staff/edit", "unknown book identifier", { ...book, book: "unknown-book" }, 404);
