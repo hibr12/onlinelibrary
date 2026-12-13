@@ -41,3 +41,10 @@ test("recommendations exclude favorites", async t => {
   await request("reading/save", checkout);
   assert.ok(!(await request("reading/picks")).picks.some(row => row.bookId === checkout.book));
 });
+
+test("recommendations exclude previously borrowed titles", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("loans", checkout);
+  assert.ok(!(await request("reading/picks")).picks.some(row => row.bookId === checkout.book));
+});
