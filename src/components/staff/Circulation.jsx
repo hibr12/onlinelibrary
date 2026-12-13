@@ -17,6 +17,11 @@ export default function Circulation() {
       <li key={loan.id}>
         <div><strong>{loan.title}</strong><p>{loan.name} · {loan.email}</p>
           Due <time className={loan.dueDate < today ? "late" : ""}>{loan.dueDate}</time></div>
+        <button disabled={state.busy} onClick={() => {
+          if (window.confirm("Check in " + loan.title + " for " + loan.email + "?")) {
+            state.submit("staff/return", { loan: loan.id }, "Book checked in.");
+          }
+        }}>Check in</button>
       </li>
     ))}</ul>
   </>;
