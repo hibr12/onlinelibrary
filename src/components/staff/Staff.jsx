@@ -1,3 +1,4 @@
+import CatalogEditor from "./CatalogEditor";
 import Circulation from "./Circulation";
 import Members from "./Members";
 import { Link, useParams } from "react-router-dom";
@@ -20,6 +21,7 @@ const sections = {
   loans: ["Circulation", Circulation],
   members: ["Members", Members],
   summary: ["Overview", Summary],
+  catalog: ["Manage titles", CatalogEditor],
 };
 
 export default function Staff({ account }) {
