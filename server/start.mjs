@@ -8,7 +8,7 @@ const dist = resolve("dist");
 const index = resolve(dist, "index.html");
 await access(index);
 const db = openPostgres();
-await db.query("SELECT id FROM books LIMIT 1");
+await db.query("SELECT id FROM availability LIMIT 0");
 const api = createLibraryMiddleware(db);
 const app = express();
 app.disable("x-powered-by");
