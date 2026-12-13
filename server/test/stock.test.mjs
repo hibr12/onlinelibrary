@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { library, checkout } from "./helpers.mjs";
+
+async function fixture(t, copies = 1) {
+  const { reader, librarian } = await library(t);
+  const staff = await librarian();
+  const { id } = await staff("staff/create", {
+    title: "Limited", category: "Academic", url: "https://example.org", cover: "/cover.jpg",
+  });
+  const item = { ...checkout, book: id };
+  const stock = (copies, status) => staff("staff/stock", { book: id, copies }, status);
+  await stock(copies);
+  const a = (await reader()).request;
+  const b = (await reader()).request;
+  async function checkIn() {
+    const [loan] = (await a("loans")).loans;
+    await a("loans/" + loan.id + "/return", {});
+  }
+  return { a, b, item, stock, checkIn, staff };
+}
