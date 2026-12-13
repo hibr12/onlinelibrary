@@ -1,8 +1,10 @@
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { CatalogContext } from "./useCatalog";
 import { libraryApi } from "./libraryApi";
 
 export default function CatalogProvider({ children }) {
+  const { key } = useLocation();
   const [books, setBooks] = useState(null);
   const [error, setError] = useState(false);
 
@@ -14,7 +16,7 @@ export default function CatalogProvider({ children }) {
       if (active) setError(true);
     });
     return () => { active = false; };
-  }, []);
+  }, [key]);
 
   if (error) return (
     <p role="alert">The catalog could not load. <button onClick={() => window.location.reload()}>Retry</button></p>
