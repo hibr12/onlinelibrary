@@ -139,3 +139,4 @@ reject("staff/moderate", "missing review id", { review: undefined, reason: "Spam
 reject("staff/moderate", "negative review id", { review: -1, reason: "Spam" });
 reject("staff/moderate", "zero review id", { review: 0, reason: "Spam" });
 reject("staff/moderate", "fractional review id", { review: 1.5, reason: "Spam" });
+reject("staff/moderate", "oversized review id", { review: 2147483648, reason: "Spam" });
