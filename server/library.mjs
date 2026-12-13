@@ -149,10 +149,18 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
           date.toISOString().slice(0, 10) !== dueDate || dueDate < today()) {
         throw new RequestError(400, "Choose a valid return date today or later.");
       }
-      const rows = await db.query(`
-        INSERT INTO loans (account_id, book_id, due_date) VALUES ($1, $2, $3)
-        ON CONFLICT DO NOTHING RETURNING id`, [account.id, bookId, dueDate]);
-      if (!rows.length) throw new RequestError(409, "You already have an active loan for this book.");
+      const [rows] = await db.batch([
+        [`INSERT INTO loans (account_id, book_id, due_date)
+          SELECT CAST($1 AS integer), id, $3 FROM availability
+          WHERE id = $2 AND (copies IS NULL OR copies - borrowed > (
+            SELECT COUNT(*) FROM reservations r WHERE r.book_id = $2 AND r.id < COALESCE(
+              (SELECT id FROM reservations WHERE account_id = $1 AND book_id = $2), 2147483647)))
+          ON CONFLICT DO NOTHING RETURNING id`, [account.id, bookId, dueDate]],
+        [`DELETE FROM reservations WHERE account_id = $1 AND book_id = $2 AND EXISTS (
+          SELECT 1 FROM loans WHERE account_id = $1 AND book_id = $2 AND returned_at IS NULL)`,
+          [account.id, bookId]],
+      ], bookId);
+      if (!rows.length) throw new RequestError(409, "Already on loan to you or no copy available. Check your reservations.");
       return {};
     }
 
