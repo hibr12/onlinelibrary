@@ -17,6 +17,9 @@ export default function Reviews({ book, account }) {
       <li key={row.id}>
         <div><strong>{row.rating} / 5 {row.mine ? "· Your review" : ""}</strong>
           <p>{row.body}</p><small>{new Date(row.updated).toLocaleDateString()}</small></div>
+        {Boolean(row.mine) && <button disabled={state.busy} onClick={() => {
+          if (window.confirm("Delete your review and rating?")) state.submit("reviews/remove", { review: row.id }, "Review removed.");
+        }}>Delete my review</button>}
       </li>)}</ul>
   </section>;
 }
