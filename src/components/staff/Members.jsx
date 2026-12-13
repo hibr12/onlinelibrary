@@ -16,7 +16,7 @@ export default function Members() {
         <div><strong>{member.name}</strong><p>{member.email}</p>
           <p>{member.role} · {member.active} active loans</p></div>
         {member.role === "reader" && <button disabled={state.busy} onClick={() => {
-          if (window.confirm("Suspend borrowing for " + member.email + "?")) {
+          if (window.confirm("Cancel holds and suspend borrowing for " + member.email + "?")) {
             state.submit("staff/suspend", { member: member.id }, "Borrowing suspended.");
           }
         }}>Suspend borrowing</button>}
