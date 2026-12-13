@@ -56,3 +56,4 @@ check("POST", "loans", "guest", 401);
 check("POST", "loans", "suspended", 403);
 check("POST", "loans/1/return", "guest", 401);
 check("POST", "staff/stock", "guest", 401);
+check("POST", "staff/stock", "reader", 403);
