@@ -12,3 +12,14 @@ test("checkout preserves the due date and supports borrowing after return", asyn
   assert.deepEqual((await request("loans")).loans, []);
   await request("loans", checkout);
 });
+
+test("two readers cannot inspect or return each others loans", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  const other = await reader();
+  await request("loans", checkout);
+  const [loan] = (await request("loans")).loans;
+  assert.deepEqual((await other.request("loans")).loans, []);
+  await other.request("loans/" + loan.id + "/return", {}, 404);
+  assert.deepEqual((await request("loans")).loans, [loan]);
+});
