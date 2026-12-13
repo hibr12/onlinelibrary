@@ -56,3 +56,4 @@ reject("staff/return", "zero loan id", { loan: 0 });
 reject("staff/return", "fractional loan id", { loan: 1.5 });
 reject("staff/return", "overflowing loan id", { loan: 2147483648 });
 reject("register", "blank names", { ...registration, name: " " });
+reject("register", "oversized names", { ...registration, name: "x".repeat(121) });
