@@ -153,3 +153,4 @@ reject("reviews/publish", "overlong identifier", { book: "x".repeat(101) });
 reject("reviews/publish", "non-text book identifier", { book: 42 });
 reject("reviews/publish", "unknown book", { book: "absent" }, 404);
 reject("reviews/publish", "missing rating", { ...checkout, rating: undefined, body: "" });
+reject("reviews/publish", "negative rating", { ...checkout, rating: -1, body: "" });
