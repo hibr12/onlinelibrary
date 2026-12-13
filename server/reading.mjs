@@ -10,6 +10,13 @@ export async function reading(db, account, req, path) {
     return { history };
   }
 
+  if (req.method === "GET" && path === "/reading/favorites") {
+    const favorites = await db.query(`
+      SELECT f.book_id AS "bookId", b.title, f.added FROM favorites f JOIN books b ON b.id = f.book_id
+      WHERE f.account_id = $1 ORDER BY f.added DESC, b.id`, [account.id]);
+    return { favorites };
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
