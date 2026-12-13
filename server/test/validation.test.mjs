@@ -151,3 +151,4 @@ reject("reviews/publish", "missing book", {});
 reject("reviews/publish", "blank book", { book: " " });
 reject("reviews/publish", "overlong identifier", { book: "x".repeat(101) });
 reject("reviews/publish", "non-text book identifier", { book: 42 });
+reject("reviews/publish", "unknown book", { book: "absent" }, 404);
