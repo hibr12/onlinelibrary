@@ -109,3 +109,10 @@ test("moderation removes flagged reviews", async t => {
   await (await librarian())("staff/moderate", report);
   assert.equal(await find(), undefined);
 });
+
+test("author removal clears pending reports", async t => {
+  const { author, reader, librarian, report } = await setup(t);
+  await (await reader()).request("reviews/report", report);
+  await author("reviews/remove", report);
+  await (await librarian())("staff/dismiss", report, 404);
+});
