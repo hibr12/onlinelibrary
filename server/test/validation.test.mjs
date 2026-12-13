@@ -76,3 +76,4 @@ reject("staff/stock", "missing book", { copies: 1 });
 reject("staff/stock", "unknown title", { book: "missing", copies: 1 }, 404);
 reject("staff/stock", "missing copy count", checkout);
 reject("staff/stock", "negative inventory", { ...checkout, copies: -1 });
+reject("staff/stock", "fractional inventory", { ...checkout, copies: 0.5 });
