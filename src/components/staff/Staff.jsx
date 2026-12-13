@@ -1,3 +1,4 @@
+import Reports from "./Reports";
 import Queue from "./Queue";
 import Inventory from "./Inventory";
 import CatalogEditor from "./CatalogEditor";
@@ -26,6 +27,7 @@ const sections = {
   catalog: ["Manage titles", CatalogEditor],
   inventory: ["Inventory", Inventory],
   queue: ["Queue", Queue],
+  reports: ["Reports", Reports],
 };
 
 export default function Staff({ account }) {
