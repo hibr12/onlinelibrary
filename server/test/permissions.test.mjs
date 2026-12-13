@@ -102,3 +102,4 @@ check("POST", "staff/moderate", "reader", 403);
 check("POST", "staff/moderate", "suspended", 403);
 check("POST", "staff/dismiss", "guest", 401);
 check("POST", "staff/dismiss", "reader", 403);
+check("POST", "staff/dismiss", "suspended", 403);
