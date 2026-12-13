@@ -103,6 +103,12 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
       throw new RequestError(403, "This request must come from the library.");
     }
 
+    if (req.method === "GET" && path === "/health") {
+      await db.query("SELECT id FROM accounts LIMIT 1");
+      return { status: "ok" };
+    }
+    if (req.method === "GET" && path === "/books") return { books: await db.books() };
+
     const [account] = session(req) ? await db.query(`
       SELECT accounts.id, accounts.name, accounts.email FROM accounts
       JOIN sessions ON accounts.id = sessions.account_id
