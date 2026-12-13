@@ -19,3 +19,8 @@ async function fixture(t, copies = 1) {
   }
   return { a, b, item, stock, checkIn, staff };
 }
+
+test("zero copies blocks checkout", async t => {
+  const { a, item } = await fixture(t, 0);
+  await a("loans", item, 409);
+});
