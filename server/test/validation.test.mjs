@@ -79,3 +79,4 @@ reject("staff/stock", "negative inventory", { ...checkout, copies: -1 });
 reject("staff/stock", "fractional inventory", { ...checkout, copies: 0.5 });
 reject("staff/stock", "excessive inventory", { ...checkout, copies: 100001 });
 reject("staff/stock", "boolean copy count", { ...checkout, copies: true });
+reject("staff/stock", "numeric strings", { ...checkout, copies: "5" });
