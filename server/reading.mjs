@@ -47,6 +47,13 @@ export async function reading(db, account, req, path) {
     return { picks };
   }
 
+  if (req.method === "GET" && path === "/reading/journal") {
+    const journal = await db.query(`
+      SELECT j.book_id AS "bookId", b.title, j.updated, j.progress, j.note
+      FROM journal j JOIN books b ON b.id = j.book_id WHERE j.account_id = $1 ORDER BY j.updated DESC`, [account.id]);
+    return { journal };
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
