@@ -76,6 +76,29 @@ export async function staff(db, account, req, path) {
     return { id };
   }
 
+  if (req.method === "POST" && path === "/staff/stock") {
+    const data = await readBody(req);
+    const id = field(data, "book", 100);
+    const { copies } = data;
+    if (copies !== null && (!Number.isInteger(copies) || copies < 0 || copies > 100000)) {
+      throw new RequestError(400, "Choose a stock level from 0 to 100000 or leave it unlimited.");
+    }
+    if (!await db.hasBook(id)) throw new RequestError(404, "Book not found.");
+    if (copies === null) {
+      await db.batch([
+        ["DELETE FROM inventory WHERE book_id = $1", [id]],
+        ["DELETE FROM reservations WHERE book_id = $1", [id]],
+      ], id);
+    } else {
+      const [rows] = await db.batch([[`
+        INSERT INTO inventory (book_id, copies)
+        SELECT id, CAST($2 AS integer) FROM availability WHERE id = $1 AND borrowed <= $2
+        ON CONFLICT (book_id) DO UPDATE SET copies = excluded.copies RETURNING book_id`, [id, copies]]], id);
+      if (!rows.length) throw new RequestError(409, "Copies cannot be less than active loans.");
+    }
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
 
