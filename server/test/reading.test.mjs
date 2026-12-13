@@ -55,3 +55,10 @@ test("recommendations prioritize saved categories", async t => {
   await request("reading/save", { book: "academic-general-physics" });
   assert.equal((await request("reading/picks")).picks[0].category, "Academic");
 });
+
+test("active loans stay out of return history", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("loans", checkout);
+  assert.deepEqual((await request("reading/history")).history, []);
+});
