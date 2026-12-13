@@ -13,3 +13,8 @@ async function setup(t) {
   const report = { review: id, reason: "Test report" };
   return { author, reader, librarian, values, id, find, report, guest };
 }
+
+test("guest review payloads omit account identifiers", async t => {
+  const { find } = await setup(t);
+  assert.deepEqual(Object.keys(await find()).sort(), ["body", "id", "mine", "rating", "updated"]);
+});
