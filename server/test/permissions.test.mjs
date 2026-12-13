@@ -85,3 +85,4 @@ check("POST", "reading/unsave", "guest", 401);
 check("POST", "reading/record", "guest", 401);
 check("POST", "reading/erase", "guest", 401);
 check("GET", "reviews/mine", "guest", 401);
+check("GET", "reviews/mine", "reader", 200);
