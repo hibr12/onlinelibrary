@@ -94,3 +94,4 @@ check("POST", "reviews/publish", "suspended", 403);
 check("POST", "reviews/remove", "guest", 401);
 check("POST", "reviews/report", "guest", 401);
 check("GET", "staff/reports", "guest", 401);
+check("GET", "staff/reports", "reader", 403);
