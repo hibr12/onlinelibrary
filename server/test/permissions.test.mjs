@@ -88,3 +88,4 @@ check("GET", "reviews/mine", "guest", 401);
 check("GET", "reviews/mine", "reader", 200);
 check("GET", "reviews/mine", "suspended", 200);
 check("GET", "reviews/book/fiction-dertogada", "guest", 200);
+check("GET", "reviews/book/fiction-dertogada", "reader", 200);
