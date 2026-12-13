@@ -48,3 +48,10 @@ test("recommendations exclude previously borrowed titles", async t => {
   await request("loans", checkout);
   assert.ok(!(await request("reading/picks")).picks.some(row => row.bookId === checkout.book));
 });
+
+test("recommendations prioritize saved categories", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("reading/save", { book: "academic-general-physics" });
+  assert.equal((await request("reading/picks")).picks[0].category, "Academic");
+});
