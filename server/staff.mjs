@@ -47,5 +47,15 @@ export async function staff(db, account, req, path) {
     return { loans };
   }
 
+  if (req.method === "POST" && path === "/staff/return") {
+    const { loan } = await readBody(req);
+    if (!Number.isInteger(loan) || loan < 1 || loan > 2147483647) throw new RequestError(400, "Invalid loan.");
+    const rows = await db.query(`
+      UPDATE loans SET returned_at = $1 WHERE id = $2 AND returned_at IS NULL RETURNING id`,
+      [new Date().toISOString(), loan]);
+    if (!rows.length) throw new RequestError(404, "Active loan not found.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
