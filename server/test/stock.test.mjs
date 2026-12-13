@@ -92,3 +92,12 @@ test("returns release a copy to the first waiting reader", async t => {
   await b("loans", item);
   assert.deepEqual((await b("reservations")).reservations, []);
 });
+
+test("new stock honors priority before walk-ins", async t => {
+  const { a, b, item, stock } = await fixture(t, 0);
+  await a("reservations", item);
+  await b("reservations", item);
+  await stock(1);
+  await b("loans", item, 409);
+  await a("loans", item);
+});
