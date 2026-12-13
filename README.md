@@ -1,14 +1,40 @@
 # Hibr Library
 
-Use Node.js 24 and npm.
+React, Vite, Express and PostgreSQL on Node.js 24. Run `npm ci` from the project root.
+
+## PostgreSQL setup
+
+Create a dedicated empty PostgreSQL database. Copy `.env.example` to `.env` and
+set DATABASE_URL locally, or inject it through your hosting environment.
+Use a verified TLS connection for hosted databases. Never put credentials in
+a VITE_ variable, commit them or paste them into chat.
+
+Run these commands against the selected database before starting the app.
 
 ```sh
-npm ci
+npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
-Vite serves the React application and its same-origin library API. For a local check of the production bundle, run `npm run build` followed by `npm run preview`. Run `npm run lint` to check the frontend source.
+Migrations are ordered and transactional. Seeding adds missing books without
+overwriting existing records. The Vite dev server and preview share the same
+API. Without DATABASE_URL they use local SQLite at .library-data/library.sqlite
+(or HIBR_DATABASE). Switching databases does not transfer accounts or loans.
 
-The SQLite database is created at `.library-data/library.sqlite`. Set `HIBR_DATABASE` to use a different database file. Keep the database on persistent storage if account and loan records need to survive a move or redeploy.
+## Standalone server
 
-Browse or search the catalog without signing in. Register to borrow and return books, and keep the recovery code shown at registration to reset your password. Checkout records a free demo loan and the requested return date. Book sources open on external sites.
+Run `npm run build` followed by `npm start` with DATABASE_URL configured.
+The server serves dist and /api together. HOST defaults to 127.0.0.1 and
+PORT to 3000. Use a trusted TLS reverse proxy for public deployments and
+forward X-Forwarded-Proto. GET /api/health checks database connectivity.
+
+## Checks
+
+Run `npm run lint`, `npm run build` and `npm test`. The HTTP integration
+suite uses in-memory SQLite by default. To run against PostgreSQL, migrate
+and seed a disposable database and export TEST_DATABASE_URL pointing to it.
+Tests create records. Never use a live database for tests.
+
+Browse the catalog as a guest. Register to borrow or return books, and store
+the recovery code securely. Loans are free demos and sources open externally.
