@@ -1,3 +1,4 @@
+import Inventory from "./Inventory";
 import CatalogEditor from "./CatalogEditor";
 import Circulation from "./Circulation";
 import Members from "./Members";
@@ -22,6 +23,7 @@ const sections = {
   members: ["Members", Members],
   summary: ["Overview", Summary],
   catalog: ["Manage titles", CatalogEditor],
+  inventory: ["Inventory", Inventory],
 };
 
 export default function Staff({ account }) {
