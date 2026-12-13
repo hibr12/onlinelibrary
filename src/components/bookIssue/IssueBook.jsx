@@ -1,7 +1,8 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 
 export default function IssueBook() {
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const navigate = useNavigate();
 

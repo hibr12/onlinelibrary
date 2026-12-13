@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 import { libraryApi } from "../../libraryApi";
 
 export default function PaymentPage() {
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const book = catalog.find((entry) => entry.id === params.get("book"));
   const navigate = useNavigate();

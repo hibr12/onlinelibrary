@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 import { libraryApi } from "../../libraryApi";
 
 export default function IssuedBooksList({ returning = false }) {
+  const catalog = useCatalog();
   const [loans, setLoans] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
