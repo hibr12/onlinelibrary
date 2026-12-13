@@ -10,5 +10,13 @@ export async function reviews(db, account, req, path) {
     return { reviews: rows };
   }
   if (!account) throw new RequestError(401, "Sign in to manage reviews.");
+  if (req.method === "GET" && path === "/reviews/mine") {
+    const reviews = await db.query(`
+      SELECT r.id, r.rating, r.body, r.updated, b.id AS "bookId", b.title
+      FROM reviews r JOIN books b ON b.id = r.book_id
+      WHERE r.account_id = $1 ORDER BY r.updated DESC, r.id DESC`, [account.id]);
+    return { reviews };
+  }
+
   throw new RequestError(404, "Unknown review action.");
 }
