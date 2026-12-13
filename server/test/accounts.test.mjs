@@ -51,3 +51,10 @@ test("expired tokens stop authenticating even before cleanup", async t => {
   await db.query("UPDATE sessions SET expires = 0 WHERE account_id IN (SELECT id FROM accounts WHERE email = $1)", [credentials.email]);
   assert.equal((await request("session")).account, null);
 });
+
+test("failed registration does not revoke a valid login", async t => {
+  const { reader } = await library(t);
+  const { request, credentials } = await reader();
+  await request("register", credentials, 409);
+  assert.equal((await request("session")).account.email, credentials.email);
+});
