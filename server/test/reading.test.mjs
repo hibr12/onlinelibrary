@@ -82,3 +82,12 @@ test("journal entries retain notes and progress", async t => {
   assert.equal(row.note, entry.note);
   assert.equal(row.progress, entry.progress);
 });
+
+test("journal updates replace previous progress", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  const entry = { ...checkout, progress: 75, note: "Private" };
+  await request("reading/record", entry);
+  await request("reading/record", { ...entry, progress: 100 });
+  assert.deepEqual((await request("reading/journal")).journal.map(r => r.progress), [100]);
+});
