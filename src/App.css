@@ -55,7 +55,7 @@
 .workflow form, .workflow label, .workflow-field { display: grid; gap: .5rem; min-width: 0; }
 .workflow form { gap: 1rem; }
 .workflow label { font-size: .9rem; font-weight: 650; }
-.workflow input, .workflow select {
+.workflow input, .workflow select, .workflow textarea {
   width: 100%;
   min-width: 0;
   min-height: 2.85rem;

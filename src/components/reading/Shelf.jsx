@@ -1,3 +1,4 @@
+import Journal from "./Journal";
 import { Link, useParams } from "react-router-dom";
 import { useResource } from "../../useResource";
 import Feedback from "../Feedback";
@@ -6,6 +7,7 @@ import NotFound from "../pages/NotFound";
 const sections = {
   favorites: "Favorites",
   history: "Returned books",
+  journal: "Reading journal",
   picks: "For you",
 };
 
@@ -39,6 +41,6 @@ export default function Shelf() {
       <Link to="/reservations">Reservations</Link>
     </nav>
     {tab === "picks" && <p>Available books from collections you save or borrow most, plus other titles to explore.</p>}
-    <Collection key={tab} tab={tab} />
+    {tab === "journal" ? <Journal /> : <Collection key={tab} tab={tab} />}
   </section>;
 }
