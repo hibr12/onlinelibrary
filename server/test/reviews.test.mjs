@@ -67,3 +67,10 @@ test("self-reporting is rejected", async t => {
   const { author, report } = await setup(t);
   await author("reviews/report", report, 409);
 });
+
+test("duplicate reports are refused", async t => {
+  const { reader, report } = await setup(t);
+  const { request } = await reader();
+  await request("reviews/report", report);
+  await request("reviews/report", report, 409);
+});
