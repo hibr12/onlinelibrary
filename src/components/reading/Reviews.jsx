@@ -7,6 +7,7 @@ export default function Reviews({ book, account }) {
   const rows = state.data?.reviews;
   return <section className="workflow desk">
     <h2>Reader reviews</h2>
+    {rows?.length > 0 && <p>{(rows.reduce((sum, r) => sum + r.rating, 0) / rows.length).toFixed(1)} out of 5 · {rows.length} ratings</p>}
     <Feedback state={state} />
     {rows?.length === 0 && <p>No ratings yet.</p>}
     {!account && <Link to="/login">Log in to review this book</Link>}
