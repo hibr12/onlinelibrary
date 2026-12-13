@@ -39,5 +39,13 @@ export async function staff(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "GET" && path === "/staff/loans") {
+    const loans = await db.query(`
+      SELECT l.id, a.name, a.email, b.title, CAST(l.due_date AS TEXT) AS "dueDate"
+      FROM loans l JOIN accounts a ON a.id = l.account_id JOIN books b ON b.id = l.book_id
+      WHERE l.returned_at IS NULL ORDER BY l.due_date, l.id`);
+    return { loans };
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
