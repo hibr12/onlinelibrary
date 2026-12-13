@@ -52,3 +52,10 @@ test("suspension permits existing loans to be returned", async t => {
   const [loan] = (await member.request("loans")).loans;
   await member.request("loans/" + loan.id + "/return", {});
 });
+
+test("member controls cannot suspend librarians", async t => {
+  const { librarian } = await library(t);
+  const staff = await librarian();
+  const { members } = await staff("staff/members");
+  await staff("staff/suspend", { member: members.find(m => m.role === "librarian").id }, 409);
+});
