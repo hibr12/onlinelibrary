@@ -100,3 +100,4 @@ check("GET", "staff/reports", "librarian", 200);
 check("POST", "staff/moderate", "guest", 401);
 check("POST", "staff/moderate", "reader", 403);
 check("POST", "staff/moderate", "suspended", 403);
+check("POST", "staff/dismiss", "guest", 401);
