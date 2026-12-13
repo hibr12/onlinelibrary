@@ -31,5 +31,13 @@ export async function staff(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/staff/restore") {
+    const { member } = await readBody(req);
+    if (!Number.isInteger(member) || member < 1 || member > 2147483647) throw new RequestError(400, "Invalid member.");
+    const rows = await db.query("DELETE FROM membership WHERE account_id = $1 AND role = 'suspended' RETURNING account_id", [member]);
+    if (!rows.length) throw new RequestError(409, "Choose a suspended reader.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
