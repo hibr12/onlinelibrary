@@ -1,3 +1,4 @@
+import Circulation from "./Circulation";
 import Members from "./Members";
 import { Link, useParams } from "react-router-dom";
 import { useResource } from "../../useResource";
@@ -16,6 +17,7 @@ function Summary() {
 }
 
 const sections = {
+  loans: ["Circulation", Circulation],
   members: ["Members", Members],
   summary: ["Overview", Summary],
 };
