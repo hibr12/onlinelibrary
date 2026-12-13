@@ -162,3 +162,4 @@ reject("reviews/publish", "boolean rating", { ...checkout, rating: true, body: "
 reject("reviews/publish", "blank review text", { ...checkout, rating: 5, body: " " });
 reject("reviews/publish", "oversized review", { ...checkout, rating: 5, body: "x".repeat(1001) });
 reject("reviews/publish", "non-text review", { ...checkout, rating: 5, body: 42 });
+reject("reviews/publish", "binary null in review", { ...checkout, rating: 5, body: "\0" });
