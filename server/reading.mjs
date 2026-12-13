@@ -17,6 +17,13 @@ export async function reading(db, account, req, path) {
     return { favorites };
   }
 
+  if (req.method === "POST" && path === "/reading/save") {
+    const { book } = await input(db, req);
+    await db.query("INSERT INTO favorites VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
+      [account.id, book, new Date().toISOString()]);
+    return {};
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
