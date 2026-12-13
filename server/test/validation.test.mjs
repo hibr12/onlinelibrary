@@ -27,3 +27,4 @@ reject("staff/create", "titles over 200 characters", { ...book, title: "a".repea
 reject("staff/create", "unsupported collections", { ...book, category: "Other" });
 reject("staff/create", "a non-text author", { ...book, author: 7 });
 reject("staff/create", "oversized author names", { ...book, author: "a".repeat(151) });
+reject("staff/create", "script source links", { ...book, url: "javascript:alert(1)" });
