@@ -61,3 +61,4 @@ check("POST", "staff/stock", "suspended", 403);
 check("GET", "staff/queue", "guest", 401);
 check("GET", "staff/queue", "reader", 403);
 check("GET", "staff/queue", "suspended", 403);
+check("GET", "staff/queue", "librarian", 200);
