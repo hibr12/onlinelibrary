@@ -101,3 +101,4 @@ reject("reading/unsave", "overlong identifier", { book: "x".repeat(101) });
 reject("reading/unsave", "non-text book identifier", { book: 42 });
 reject("reading/unsave", "unknown book", { book: "absent" }, 404);
 reject("reading/record", "missing book", {});
+reject("reading/record", "blank book", { book: " " });
