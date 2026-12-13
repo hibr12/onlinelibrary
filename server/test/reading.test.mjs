@@ -62,3 +62,13 @@ test("active loans stay out of return history", async t => {
   await request("loans", checkout);
   assert.deepEqual((await request("reading/history")).history, []);
 });
+
+test("returned titles appear only in the borrower history", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("loans", checkout);
+  const [loan] = (await request("loans")).loans;
+  await request("loans/" + loan.id + "/return", {});
+  assert.equal((await request("reading/history")).history[0].bookId, checkout.book);
+  assert.deepEqual((await (await reader()).request("reading/history")).history, []);
+});
