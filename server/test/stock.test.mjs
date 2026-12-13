@@ -30,3 +30,10 @@ test("the last copy cannot be checked out twice", async t => {
   await a("loans", item);
   await b("loans", item, 409);
 });
+
+test("concurrent checkout cannot oversubscribe a single copy", async t => {
+  const { a, b, item } = await fixture(t, 1);
+  const attempts = await Promise.allSettled([a("loans", item), b("loans", item)]);
+  assert.equal(attempts.filter(r => r.status === "fulfilled").length, 1);
+  assert.equal((await a("loans")).loans.length + (await b("loans")).loans.length, 1);
+});
