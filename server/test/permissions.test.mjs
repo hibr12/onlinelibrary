@@ -68,3 +68,4 @@ check("GET", "reservations", "suspended", 200);
 check("POST", "reservations", "guest", 401);
 check("POST", "reservations", "suspended", 403);
 check("POST", "reservations/cancel", "guest", 401);
+check("GET", "reading/favorites", "guest", 401);
