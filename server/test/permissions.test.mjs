@@ -41,3 +41,4 @@ check("POST", "staff/create", "suspended", 403);
 check("POST", "staff/edit", "guest", 401);
 check("POST", "staff/edit", "reader", 403);
 check("POST", "staff/edit", "suspended", 403);
+check("POST", "staff/suspend", "guest", 401);
