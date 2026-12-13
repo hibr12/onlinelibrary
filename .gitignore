@@ -25,3 +25,8 @@ dist-ssr
 
 # Local library database
 .library-data/
+
+# Private runtime configuration
+.env
+.env.*
+!.env.example
