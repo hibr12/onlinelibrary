@@ -23,3 +23,8 @@ test("authors can identify their own reviews", async t => {
   const { author, find } = await setup(t);
   assert.equal((await find(author)).mine, 1);
 });
+
+test("other readers see no ownership controls", async t => {
+  const { reader, find } = await setup(t);
+  assert.equal((await find((await reader()).request)).mine, 0);
+});
