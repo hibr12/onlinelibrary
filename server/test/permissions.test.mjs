@@ -54,3 +54,4 @@ check("GET", "loans", "guest", 401);
 check("GET", "loans", "suspended", 200);
 check("POST", "loans", "guest", 401);
 check("POST", "loans", "suspended", 403);
+check("POST", "loans/1/return", "guest", 401);
