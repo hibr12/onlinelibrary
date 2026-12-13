@@ -26,3 +26,11 @@ test("removing favorites cannot affect another reader", async t => {
   await other.request("reading/unsave", checkout);
   assert.equal((await request("reading/favorites")).favorites.length, 1);
 });
+
+test("unsaving removes the item from the shelf", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("reading/save", checkout);
+  await request("reading/unsave", checkout);
+  assert.deepEqual((await request("reading/favorites")).favorites, []);
+});
