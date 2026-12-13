@@ -50,3 +50,9 @@ test("author history includes the correct title", async t => {
   const { author } = await setup(t);
   assert.equal((await author("reviews/mine")).reviews[0].bookId, checkout.book);
 });
+
+test("deleting a review removes it from public listings", async t => {
+  const { author, id, find } = await setup(t);
+  await author("reviews/remove", { review: id });
+  assert.equal(await find(), undefined);
+});
