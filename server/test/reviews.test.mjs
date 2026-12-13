@@ -28,3 +28,9 @@ test("other readers see no ownership controls", async t => {
   const { reader, find } = await setup(t);
   assert.equal((await find((await reader()).request)).mine, 0);
 });
+
+test("revising a rating retains its identifier", async t => {
+  const { author, values, id, find } = await setup(t);
+  assert.equal((await author("reviews/publish", { ...values, rating: 2 })).id, id);
+  assert.equal((await find()).rating, 2);
+});
