@@ -55,7 +55,8 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
     const now = Date.now();
     const results = await db.batch([
       ...registration,
-      ["DELETE FROM sessions WHERE expires <= $1 OR token = $2", [now, session(req)]],
+      [`DELETE FROM sessions WHERE expires <= $1 OR (token = $2 AND EXISTS (
+        SELECT 1 FROM accounts WHERE email = $3 AND password = $4))`, [now, session(req), email, password]],
       [`INSERT INTO sessions (token, account_id, expires)
         SELECT $1, id, $2 FROM accounts WHERE email = $3 AND password = $4 RETURNING account_id`,
         [digest(token), now + sessionAge * 1000, email, password]],
