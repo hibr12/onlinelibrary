@@ -41,5 +41,11 @@ export async function library(t) {
     const { recoveryCode } = await request("register", credentials);
     return { request, credentials, recoveryCode };
   }
-  return { browser, reader, db };
+  async function librarian() {
+    const staff = await reader();
+    await db.query("INSERT INTO membership SELECT id, 'librarian' FROM accounts WHERE email = $1", [staff.credentials.email]);
+    return staff.request;
+  }
+
+  return { browser, reader, librarian, db };
 }
