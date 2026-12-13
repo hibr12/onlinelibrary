@@ -1,9 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { openSQLite } from "./sqlite.mjs";
+import { openPostgres } from "./postgres.mjs";
 import { promisify } from "node:util";
-import { catalog } from "../src/catalog.js";
 
 const deriveKey = promisify(scrypt);
 const digest = (value) => createHash("sha256").update(value).digest("hex");
@@ -69,29 +67,8 @@ function publicAccount(account) {
   return { name: account.name, email: account.email };
 }
 
-export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_DATABASE ?? ".library-data/library.sqlite")) {
-  if (databasePath !== ":memory:") mkdirSync(dirname(databasePath), { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(databasePath);
-  db.exec(`
-    PRAGMA foreign_keys = ON;
-    PRAGMA busy_timeout = 5000;
-    PRAGMA journal_mode = WAL;
-    CREATE TABLE IF NOT EXISTS accounts (
-      id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
-      password TEXT NOT NULL, recovery TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS sessions (
-      token TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id),
-      expires INTEGER NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS loans (
-      id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id),
-      book_id TEXT NOT NULL, due_date TEXT NOT NULL, returned_at TEXT
-    );
-    CREATE UNIQUE INDEX IF NOT EXISTS one_active_loan
-      ON loans(account_id, book_id) WHERE returned_at IS NULL;
-  `);
-
+export function createLibraryMiddleware(db = process.env.DATABASE_URL
+  ? openPostgres(process.env.DATABASE_URL) : openSQLite()) {
   function session(req) {
     const token = req.headers.cookie?.match(/(?:^|;\s*)hibr_session=([a-f0-9]{64})(?:;|$)/)?.[1];
     return token ? digest(token) : null;
@@ -102,10 +79,20 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
     res.setHeader("Set-Cookie", `hibr_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? "; Secure" : ""}`);
   }
 
-  function signIn(req, res, accountId) {
-    db.prepare("DELETE FROM sessions WHERE expires <= ? OR token = ?").run(Date.now(), session(req));
+  async function signIn(req, res, email, password, registration = []) {
     const token = newToken();
-    db.prepare("INSERT INTO sessions VALUES (?, ?, ?)").run(digest(token), accountId, Date.now() + sessionAge * 1000);
+    const now = Date.now();
+    const results = await db.batch([
+      ...registration,
+      ["DELETE FROM sessions WHERE expires <= $1 OR token = $2", [now, session(req)]],
+      [`INSERT INTO sessions (token, account_id, expires)
+        SELECT $1, id, $2 FROM accounts WHERE email = $3 AND password = $4 RETURNING account_id`,
+        [digest(token), now + sessionAge * 1000, email, password]],
+    ]);
+    if (!results.at(-1).length) {
+      if (registration.length) throw new RequestError(409, "An account already uses this email.");
+      throw new RequestError(401, "Please log in again.");
+    }
     setCookie(req, res, token, sessionAge);
   }
 
@@ -114,15 +101,15 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
       throw new RequestError(403, "This request must come from the library.");
     }
 
-    const account = db.prepare(`
-      SELECT accounts.* FROM accounts JOIN sessions ON accounts.id = sessions.account_id
-      WHERE sessions.token = ? AND sessions.expires > ?
-    `).get(session(req), Date.now());
+    const [account] = session(req) ? await db.query(`
+      SELECT accounts.id, accounts.name, accounts.email FROM accounts
+      JOIN sessions ON accounts.id = sessions.account_id
+      WHERE sessions.token = $1 AND sessions.expires > $2`, [session(req), Date.now()]) : [];
 
     if (req.method === "GET" && path === "/session") return { account: account ? publicAccount(account) : null };
     if (req.method === "POST" && path === "/logout") {
       await readBody(req);
-      db.prepare("DELETE FROM sessions WHERE token = ?").run(session(req));
+      await db.query("DELETE FROM sessions WHERE token = $1", [session(req)]);
       setCookie(req, res, "", 0);
       return {};
     }
@@ -133,18 +120,19 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new RequestError(400, "Enter a valid email address.");
       const password = await hashPassword(newPassword(data));
       const recoveryCode = newToken();
-      const result = db.prepare("INSERT OR IGNORE INTO accounts (name, email, password, recovery) VALUES (?, ?, ?, ?)")
-        .run(name, email, password, digest(recoveryCode));
-      if (!result.changes) throw new RequestError(409, "An account already uses this email.");
-      signIn(req, res, result.lastInsertRowid);
+      await signIn(req, res, email, password, [
+        [`INSERT INTO accounts (name, email, password, recovery)
+          VALUES ($1, $2, $3, $4) ON CONFLICT (email) DO NOTHING`,
+          [name, email, password, digest(recoveryCode)]],
+      ]);
       return { account: { name, email }, recoveryCode };
     }
     if (req.method === "POST" && path === "/login") {
       const data = await readBody(req);
-      const user = db.prepare("SELECT * FROM accounts WHERE email = ?").get(field(data, "email", 254).toLowerCase());
+      const [user] = await db.query("SELECT * FROM accounts WHERE email = $1", [field(data, "email", 254).toLowerCase()]);
       const matches = await passwordMatches(field(data, "password", 128, false), user?.password ?? dummyPassword);
       if (!matches || !user) throw new RequestError(401, "Email or password is incorrect.");
-      signIn(req, res, user.id);
+      await signIn(req, res, user.email, user.password);
       return { account: publicAccount(user) };
     }
     if (req.method === "POST" && path === "/reset") {
@@ -153,11 +141,14 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
       const recovery = digest(field(data, "recovery code", 64));
       const password = await hashPassword(newPassword(data));
       const recoveryCode = newToken();
-      const user = db.prepare("UPDATE accounts SET password = ?, recovery = ? WHERE email = ? AND recovery = ? RETURNING id")
-        .get(password, digest(recoveryCode), email, recovery);
-      if (!user) throw new RequestError(400, "Email or recovery code is incorrect.");
-      db.prepare("DELETE FROM sessions WHERE account_id = ?").run(user.id);
-      db.prepare("DELETE FROM sessions WHERE token = ?").run(session(req));
+      const next = digest(recoveryCode);
+      const [updated] = await db.batch([
+        [`UPDATE accounts SET password = $1, recovery = $2
+          WHERE email = $3 AND recovery = $4 RETURNING id`, [password, next, email, recovery]],
+        [`DELETE FROM sessions WHERE account_id IN
+          (SELECT id FROM accounts WHERE email = $1 AND recovery = $2)`, [email, next]],
+      ]);
+      if (!updated.length) throw new RequestError(400, "Email or recovery code is incorrect.");
       setCookie(req, res, "", 0);
       return { recoveryCode };
     }
@@ -165,20 +156,24 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
     if (path === "/loans" && (req.method === "GET" || req.method === "POST")) {
       if (!account) throw new RequestError(401, "Log in to manage your loans.");
       if (req.method === "GET") {
-        const loans = db.prepare("SELECT id, book_id AS bookId, due_date AS dueDate FROM loans WHERE account_id = ? AND returned_at IS NULL ORDER BY due_date, id").all(account.id);
+        const loans = await db.query(`
+          SELECT id, book_id AS "bookId", CAST(due_date AS TEXT) AS "dueDate"
+          FROM loans WHERE account_id = $1 AND returned_at IS NULL ORDER BY due_date, id`, [account.id]);
         return { loans };
       }
       const data = await readBody(req);
       const bookId = field(data, "book", 100);
       const dueDate = field(data, "return date", 10);
       const date = new Date(dueDate);
-      if (!catalog.some((book) => book.id === bookId)) throw new RequestError(400, "Choose a book from the catalog.");
+      if (!await db.hasBook(bookId)) throw new RequestError(400, "Choose a book from the catalog.");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate) || Number.isNaN(date.valueOf()) ||
           date.toISOString().slice(0, 10) !== dueDate || dueDate < today()) {
         throw new RequestError(400, "Choose a valid return date today or later.");
       }
-      const result = db.prepare("INSERT OR IGNORE INTO loans (account_id, book_id, due_date) VALUES (?, ?, ?)").run(account.id, bookId, dueDate);
-      if (!result.changes) throw new RequestError(409, "You already have an active loan for this book.");
+      const rows = await db.query(`
+        INSERT INTO loans (account_id, book_id, due_date) VALUES ($1, $2, $3)
+        ON CONFLICT DO NOTHING RETURNING id`, [account.id, bookId, dueDate]);
+      if (!rows.length) throw new RequestError(409, "You already have an active loan for this book.");
       return {};
     }
 
@@ -186,9 +181,13 @@ export function createLibraryMiddleware(databasePath = resolve(process.env.HIBR_
     if (req.method === "POST" && loan) {
       if (!account) throw new RequestError(401, "Log in to return a book.");
       await readBody(req);
-      const result = db.prepare("UPDATE loans SET returned_at = ? WHERE id = ? AND account_id = ? AND returned_at IS NULL")
-        .run(new Date().toISOString(), loan[1], account.id);
-      if (!result.changes) throw new RequestError(404, "This active loan could not be found.");
+      const id = Number(loan[1]);
+      if (!Number.isSafeInteger(id) || id > 2147483647) throw new RequestError(400, "Invalid loan number.");
+      const rows = await db.query(`
+        UPDATE loans SET returned_at = $1
+        WHERE id = $2 AND account_id = $3 AND returned_at IS NULL RETURNING id`,
+        [new Date().toISOString(), id, account.id]);
+      if (!rows.length) throw new RequestError(404, "This active loan could not be found.");
       return {};
     }
 
