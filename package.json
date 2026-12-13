@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "db:migrate": "node --env-file-if-exists=.env server/migrate.mjs"
+    "db:migrate": "node --env-file-if-exists=.env server/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env server/seed.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",
