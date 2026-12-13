@@ -31,3 +31,12 @@ test("an active loan blocks duplicate checkout", async t => {
   await request("loans", checkout, 409);
   assert.equal((await request("loans")).loans.length, 1);
 });
+
+test("invalid or past dates never create loans", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  for (const date of ["2000-01-01", "2099-02-29", "next week"]) {
+    await request("loans", { ...checkout, "return date": date }, 400);
+  }
+  assert.deepEqual((await request("loans")).loans, []);
+});
