@@ -34,5 +34,12 @@ export async function reviews(db, account, req, path) {
     return { id: review.id };
   }
 
+  if (req.method === "POST" && path === "/reviews/remove") {
+    const id = reviewId(await readBody(req));
+    const rows = await db.query("DELETE FROM reviews WHERE id = $1 AND account_id = $2 RETURNING id", [id, account.id]);
+    if (!rows.length) throw new RequestError(404, "Review not found.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown review action.");
 }
