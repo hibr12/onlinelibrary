@@ -53,3 +53,4 @@ reject("staff/restore", "zero member id", { member: 0 });
 reject("staff/restore", "fractional member id", { member: 1.5 });
 reject("staff/restore", "overflowing member id", { member: 2147483648 });
 reject("staff/return", "zero loan id", { loan: 0 });
+reject("staff/return", "fractional loan id", { loan: 1.5 });
