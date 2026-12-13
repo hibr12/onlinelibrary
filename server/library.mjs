@@ -20,13 +20,15 @@ async function readBody(req) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json") {
     throw new RequestError(415, "Expected JSON.");
   }
-  let content = "";
+  const chunks = [];
+  let size = 0;
   for await (const chunk of req) {
-    content += chunk;
-    if (content.length > 4096) throw new RequestError(413, "Request is too large.");
+    size += chunk.length;
+    if (size > 4096) throw new RequestError(413, "Request is too large.");
+    chunks.push(chunk);
   }
   try {
-    const data = JSON.parse(content);
+    const data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     if (data && typeof data === "object" && !Array.isArray(data)) return data;
   } catch {
     // Malformed request bodies receive the same response.
@@ -37,7 +39,7 @@ async function readBody(req) {
 function field(data, name, maxLength, trim = true) {
   const value = typeof data[name] === "string" ? data[name] : "";
   const result = trim ? value.trim() : value;
-  if (!result.trim() || result.length > maxLength) {
+  if (result.includes("\0") || !result.trim() || result.length > maxLength) {
     throw new RequestError(400, `Enter a valid ${name}.`);
   }
   return result;
@@ -202,9 +204,10 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
     handle(req, res, path.slice(4)).then((result) => {
       res.end(JSON.stringify(result));
     }).catch((error) => {
-      if (!(error instanceof RequestError)) console.error(error);
-      res.statusCode = error.status ?? 500;
-      res.end(JSON.stringify({ error: error.status ? error.message : "The library could not complete the request." }));
+      const known = error instanceof RequestError;
+      if (!known) console.error("Library request failed", error.code);
+      res.statusCode = known ? error.status : 500;
+      res.end(JSON.stringify({ error: known ? error.message : "The library could not complete the request." }));
     });
   };
 
