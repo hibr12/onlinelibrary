@@ -122,3 +122,4 @@ reject("reading/erase", "unknown book", { book: "absent" }, 404);
 reject("reviews/remove", "missing review id", { review: undefined, reason: "Spam" });
 reject("reviews/remove", "negative review id", { review: -1, reason: "Spam" });
 reject("reviews/remove", "zero review id", { review: 0, reason: "Spam" });
+reject("reviews/remove", "fractional review id", { review: 1.5, reason: "Spam" });
