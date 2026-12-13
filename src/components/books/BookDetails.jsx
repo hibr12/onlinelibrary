@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
 import { FiArrowUpRight, FiBookOpen } from "react-icons/fi";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 import NotFound from "../pages/NotFound";
 
 export default function BookDetails() {
+  const catalog = useCatalog();
   const { id } = useParams();
   const book = catalog.find((entry) => entry.id === id);
   if (!book) return <NotFound />;

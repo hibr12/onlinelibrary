@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 import BookTile from "./BookTile";
 
 const filters = [
@@ -11,6 +11,7 @@ const filters = [
 ];
 
 export default function BooksList({ category, heading = "Library catalog" }) {
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const query = (params.get("q") ?? "").trim();
   const terms = query.toLowerCase().split(/\s+/);
