@@ -20,6 +20,10 @@ export default function Reviews({ book, account }) {
         {Boolean(row.mine) && <button disabled={state.busy} onClick={() => {
           if (window.confirm("Delete your review and rating?")) state.submit("reviews/remove", { review: row.id }, "Review removed.");
         }}>Delete my review</button>}
+        {account && !row.mine && <button disabled={state.busy} onClick={() => {
+          const reason = window.prompt("Why should staff review this? (250 characters maximum)");
+          if (reason) state.submit("reviews/report", { review: row.id, reason }, "Reported to the library.");
+        }}>Report</button>}
       </li>)}</ul>
   </section>;
 }
