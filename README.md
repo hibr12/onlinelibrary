@@ -56,3 +56,12 @@ next reader until checkout or cancellation. Readers can review positions
 under My loans → My reservations. Suspending a reader cancels pending holds.
 Setting stock back to unlimited removes that title’s queue. Staff can check
 pending requests under Queue.
+
+## Reader features
+
+My shelf includes favorites, returned loans, reviews, a private reading
+journal, and six suggestions based on categories saved or borrowed. Only
+available titles outside your saved and borrowed history are suggested.
+Book pages accept one rating per reader. Review text is public without the
+account name or email. Report reasons are visible to staff. Staff can dismiss
+reports or remove the flagged review. Suspended accounts cannot post reviews.
