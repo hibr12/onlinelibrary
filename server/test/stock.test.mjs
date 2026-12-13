@@ -125,3 +125,12 @@ test("two newly available copies serve both waiting readers", async t => {
   await b("loans", item);
   await a("loans", item);
 });
+
+test("suspension releases pending reservations", async t => {
+  const { a, item, staff } = await fixture(t, 0);
+  await a("reservations", item);
+  const { account } = await a("session");
+  const member = (await staff("staff/members")).members.find(m => m.email === account.email);
+  await staff("staff/suspend", { member: member.id });
+  assert.deepEqual((await a("reservations")).reservations, []);
+});
