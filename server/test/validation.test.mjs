@@ -61,3 +61,4 @@ reject("register", "missing email domain", { ...registration, email: "me@" });
 reject("register", "email whitespace", { ...registration, email: "my name@example.org" });
 reject("register", "empty password", { ...registration, password: "" });
 reject("register", "short passwords", { ...registration, password: "short" });
+reject("register", "oversized passwords", { ...registration, password: "a".repeat(129) });
