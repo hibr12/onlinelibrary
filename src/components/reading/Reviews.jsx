@@ -1,0 +1,19 @@
+import { Link } from "react-router-dom";
+import { useResource } from "../../useResource";
+import Feedback from "../Feedback";
+
+export default function Reviews({ book, account }) {
+  const state = useResource("reviews/book/" + book.id);
+  const rows = state.data?.reviews;
+  return <section className="workflow desk">
+    <h2>Reader reviews</h2>
+    <Feedback state={state} />
+    {rows?.length === 0 && <p>No ratings yet.</p>}
+    {!account && <Link to="/login">Log in to review this book</Link>}
+    <ul className="desk-list">{rows?.map(row =>
+      <li key={row.id}>
+        <div><strong>{row.rating} / 5 {row.mine ? "· Your review" : ""}</strong>
+          <p>{row.body}</p><small>{new Date(row.updated).toLocaleDateString()}</small></div>
+      </li>)}</ul>
+  </section>;
+}

@@ -1,3 +1,4 @@
+import Reviews from "../reading/Reviews";
 import Favorite from "../reading/Favorite";
 import Availability from "./Availability";
 import { Link, useParams } from "react-router-dom";
@@ -12,6 +13,7 @@ export default function BookDetails({ account }) {
   if (!book) return <NotFound />;
 
   return (
+    <>
     <section className="book-details">
       <figure className="details-cover"><img src={book.cover} alt={`Cover of ${book.title}`} /></figure>
       <div className="details-body">
@@ -28,5 +30,7 @@ export default function BookDetails({ account }) {
         <Link className="text-action" to="/search">Back to catalog</Link>
       </div>
     </section>
+    <Reviews key={book.id + (account?.email ?? "")} account={account} book={book} />
+    </>
   );
 }
