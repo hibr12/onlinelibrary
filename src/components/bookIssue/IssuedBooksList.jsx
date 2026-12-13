@@ -39,6 +39,7 @@ export default function IssuedBooksList({ returning = false }) {
   return (
     <section className="workflow">
       <h1>{returning ? "Return a book" : "My loans"}</h1>
+      <Link to="/reservations">My reservations</Link>
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
       {!loans && !error && <p role="status">Loading loans…</p>}

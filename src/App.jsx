@@ -1,3 +1,4 @@
+import Reservations from "./components/bookIssue/Reservations";
 import Staff from "./components/staff/Staff";
 import CatalogProvider from "./CatalogProvider";
 import { useEffect, useState } from "react";
@@ -66,6 +67,7 @@ export default function App() {
               <Route path="/return" element={<ReturnBook />} />
               <Route path="/payment" element={<PaymentPage />} />
               <Route path="/loans" element={<IssuedBooksList />} />
+                <Route path="/reservations" element={<Reservations />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
