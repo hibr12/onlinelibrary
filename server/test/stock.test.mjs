@@ -48,3 +48,9 @@ test("available titles do not accept reservations", async t => {
   const { a, item } = await fixture(t, 1);
   await a("reservations", item, 409);
 });
+
+test("current borrowers cannot join the queue", async t => {
+  const { a, item } = await fixture(t, 1);
+  await a("loans", item);
+  await a("reservations", item, 409);
+});
