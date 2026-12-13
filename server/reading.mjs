@@ -54,6 +54,18 @@ export async function reading(db, account, req, path) {
     return { journal };
   }
 
+  if (req.method === "POST" && path === "/reading/record") {
+    const { book, progress, note } = await input(db, req);
+    if (!Number.isInteger(progress) || progress < 0 || progress > 100) throw new RequestError(400, "Use a percentage from 0 to 100.");
+    if (typeof note !== "string" || note.length > 1000 || note.includes("\0")) throw new RequestError(400, "Notes can contain up to 1000 characters.");
+    await db.query(`
+      INSERT INTO journal VALUES ($1, $2, $3, $4, $5)
+      ON CONFLICT (account_id, book_id) DO UPDATE SET
+        progress = excluded.progress, note = excluded.note, updated = excluded.updated`,
+      [account.id, book, progress, note, new Date().toISOString()]);
+    return {};
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
