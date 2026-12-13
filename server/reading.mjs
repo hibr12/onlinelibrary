@@ -30,6 +30,23 @@ export async function reading(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "GET" && path === "/reading/picks") {
+    const picks = await db.query(`
+      WITH known AS (
+        SELECT book_id FROM loans WHERE account_id = $1
+        UNION SELECT book_id FROM favorites WHERE account_id = $1
+      ), interests AS (
+        SELECT b.category, COUNT(*) AS weight FROM books b
+        JOIN known ON b.id = known.book_id GROUP BY b.category
+      )
+      SELECT b.id AS "bookId", b.title, b.category FROM availability b
+      LEFT JOIN interests i ON b.category = i.category
+      WHERE b.id NOT IN (SELECT book_id FROM known)
+        AND (copies IS NULL OR copies > borrowed + waiting)
+      ORDER BY COALESCE(i.weight, 0) DESC, b.position, b.id LIMIT 6`, [account.id]);
+    return { picks };
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
