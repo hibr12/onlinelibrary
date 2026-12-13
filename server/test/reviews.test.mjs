@@ -86,3 +86,10 @@ test("staff cannot moderate unreported content", async t => {
   await (await librarian())("staff/moderate", report, 404);
   assert.ok(await find());
 });
+
+test("staff can see report reasons", async t => {
+  const { reader, librarian, report } = await setup(t);
+  await (await reader()).request("reviews/report", report);
+  const { reports } = await (await librarian())("staff/reports");
+  assert.ok(reports.some(row => row.id === report.review && row.reason === report.reason));
+});
