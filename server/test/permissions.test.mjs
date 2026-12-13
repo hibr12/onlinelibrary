@@ -25,3 +25,4 @@ test("access policies", async t => {
 });
 check("GET", "staff/summary", "guest", 401);
 check("GET", "staff/summary", "reader", 403);
+check("GET", "staff/summary", "suspended", 403);
