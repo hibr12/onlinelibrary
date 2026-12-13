@@ -4,15 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --config frontend/vite.config.js",
+    "build": "vite build --config frontend/vite.config.js",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "db:migrate": "node --env-file-if-exists=.env server/migrate.mjs",
-    "db:seed": "node --env-file-if-exists=.env server/seed.mjs",
-    "start": "node --env-file-if-exists=.env server/start.mjs",
-    "test": "node --test server/test/*.test.mjs",
-    "member:role": "node --env-file-if-exists=.env server/role.mjs"
+    "preview": "vite preview --config frontend/vite.config.js",
+    "db:migrate": "node --env-file-if-exists=.env backend/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env backend/seed.mjs",
+    "start": "node --env-file-if-exists=.env backend/start.mjs",
+    "test": "node --test backend/test/*.test.mjs",
+    "member:role": "node --env-file-if-exists=.env backend/role.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",

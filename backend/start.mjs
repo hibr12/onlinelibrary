@@ -1,11 +1,12 @@
 import { rateLimit } from "express-rate-limit";
 import express from "express";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { access } from "node:fs/promises";
 import { createLibraryMiddleware } from "./library.mjs";
 import { openPostgres } from "./postgres.mjs";
 
-const dist = resolve("dist");
+const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 const index = resolve(dist, "index.html");
 await access(index);
 const db = openPostgres();

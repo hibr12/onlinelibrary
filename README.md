@@ -1,6 +1,8 @@
 # Hibr Library
 
-React, Vite, Express and PostgreSQL on Node.js 24. Run `npm ci` from the project root.
+React/Vite frontend code lives in `frontend/`; Express and database code lives in
+`backend/`. The project uses PostgreSQL on Node.js 24. Run `npm ci` from the
+project root.
 
 ## PostgreSQL setup
 
