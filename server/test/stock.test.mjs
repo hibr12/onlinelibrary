@@ -101,3 +101,11 @@ test("new stock honors priority before walk-ins", async t => {
   await b("loans", item, 409);
   await a("loans", item);
 });
+
+test("unlimited stock clears obsolete holds", async t => {
+  const { a, item, stock } = await fixture(t, 0);
+  await a("reservations", item);
+  await stock(null);
+  assert.deepEqual((await a("reservations")).reservations, []);
+  await a("loans", item);
+});
