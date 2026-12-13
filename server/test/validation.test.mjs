@@ -68,3 +68,4 @@ reject("loans", "missing due date", { book: checkout.book });
 reject("loans", "missing book", { "return date": checkout["return date"] });
 reject("login", "malformed JSON", "{");
 reject("login", "an array body", []);
+reject("login", "null JSON", null);
