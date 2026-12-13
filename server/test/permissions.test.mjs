@@ -37,3 +37,4 @@ check("GET", "staff/loans", "suspended", 403);
 check("GET", "staff/loans", "librarian", 200);
 check("POST", "staff/create", "guest", 401);
 check("POST", "staff/create", "reader", 403);
+check("POST", "staff/create", "suspended", 403);
