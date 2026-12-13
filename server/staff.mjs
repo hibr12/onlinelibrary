@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { RequestError, field, readBody } from "./request.mjs";
 
 export async function staff(db, account, req, path) {
@@ -57,5 +58,28 @@ export async function staff(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/staff/create") {
+    const values = metadata(await readBody(req));
+    const id = randomUUID();
+    await db.query(`INSERT INTO books (title, category, author, url, cover, id, position)
+      VALUES ($1,$2,$3,$4,$5,$6, (SELECT COALESCE(MAX(position), -1) + 1 FROM books))`, [...values, id]);
+    return { id };
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
+}
+
+function metadata(data) {
+  const title = field(data, "title", 200);
+  const category = field(data, "category", 30);
+  if (!["Academic", "Fiction", "Religious"].includes(category)) throw new RequestError(400, "Unknown category.");
+  const author = data.author == null || data.author === "" ? null : field(data, "author", 150);
+  const url = field(data, "url", 1500);
+  if (!URL.canParse(url) || new URL(url).protocol !== "https:") throw new RequestError(400, "Use an HTTPS source.");
+  const cover = field(data, "cover", 500);
+  if (!/^\/[\w .()-]+\.(jpg|png|jpeg|webp)$/i.test(cover) &&
+      !(URL.canParse(cover) && new URL(cover).protocol === "https:")) {
+    throw new RequestError(400, "Use a local cover filename or an HTTPS image.");
+  }
+  return [title, category, author, url, cover];
 }
