@@ -29,3 +29,14 @@ test("suspension applies to an existing session", async t => {
   await staff("staff/suspend", { member: id });
   await member.request("loans", checkout, 403);
 });
+
+test("restoration resumes checkout immediately", async t => {
+  const { reader, librarian } = await library(t);
+  const staff = await librarian();
+  const member = await reader();
+  const { members } = await staff("staff/members");
+  const id = members.find(m => m.email === member.credentials.email).id;
+  await staff("staff/suspend", { member: id });
+  await staff("staff/restore", { member: id });
+  await member.request("loans", checkout);
+});
