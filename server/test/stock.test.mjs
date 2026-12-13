@@ -60,3 +60,10 @@ test("duplicate holds are rejected", async t => {
   await a("reservations", item);
   await a("reservations", item, 409);
 });
+
+test("rank follows reservation order", async t => {
+  const { a, b, item } = await fixture(t, 0);
+  await b("reservations", item);
+  await a("reservations", item);
+  assert.equal((await a("reservations")).reservations[0].rank, 2);
+});
