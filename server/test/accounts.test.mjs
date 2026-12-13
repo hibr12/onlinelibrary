@@ -15,3 +15,11 @@ test("logout revokes access and permits a fresh login", async t => {
   assert.equal((await request("session")).account, null);
   assert.equal((await request("login", credentials)).account.email, credentials.email);
 });
+
+test("email uniqueness ignores case", async t => {
+  const { reader, browser } = await library(t);
+  const { credentials } = await reader();
+  const guest = browser();
+  await guest("register", { ...credentials, email: credentials.email.toUpperCase() }, 409);
+  assert.equal((await guest("session")).account, null);
+});
