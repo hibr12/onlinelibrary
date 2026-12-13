@@ -40,3 +40,8 @@ test("star-only contributions are allowed", async t => {
   await author("reviews/publish", { ...values, body: "" });
   assert.equal((await find()).body, "");
 });
+
+test("personal review history excludes other authors", async t => {
+  const { reader } = await setup(t);
+  assert.deepEqual((await (await reader()).request("reviews/mine")).reviews, []);
+});
