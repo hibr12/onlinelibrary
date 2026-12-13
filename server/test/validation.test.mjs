@@ -24,3 +24,4 @@ test("invalid submissions", async t => {
 });
 reject("staff/create", "blank titles", { ...book, title: "  " });
 reject("staff/create", "titles over 200 characters", { ...book, title: "a".repeat(201) });
+reject("staff/create", "unsupported collections", { ...book, category: "Other" });
