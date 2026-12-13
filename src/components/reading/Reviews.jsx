@@ -1,3 +1,4 @@
+import RatingForm from "./RatingForm";
 import { Link } from "react-router-dom";
 import { useResource } from "../../useResource";
 import Feedback from "../Feedback";
@@ -11,6 +12,7 @@ export default function Reviews({ book, account }) {
     <Feedback state={state} />
     {rows?.length === 0 && <p>No ratings yet.</p>}
     {!account && <Link to="/login">Log in to review this book</Link>}
+    {account && account.role !== "suspended" && rows && <RatingForm state={state} book={book} />}
     <ul className="desk-list">{rows?.map(row =>
       <li key={row.id}>
         <div><strong>{row.rating} / 5 {row.mine ? "· Your review" : ""}</strong>
