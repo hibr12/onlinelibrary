@@ -109,3 +109,10 @@ test("unlimited stock clears obsolete holds", async t => {
   assert.deepEqual((await a("reservations")).reservations, []);
   await a("loans", item);
 });
+
+test("staff queue contains the requesting reader", async t => {
+  const { a, item, staff } = await fixture(t, 0);
+  await a("reservations", item);
+  const { account } = await a("session");
+  assert.ok((await staff("staff/queue")).reservations.some(r => r.email === account.email));
+});
