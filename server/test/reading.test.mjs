@@ -34,3 +34,10 @@ test("unsaving removes the item from the shelf", async t => {
   await request("reading/unsave", checkout);
   assert.deepEqual((await request("reading/favorites")).favorites, []);
 });
+
+test("recommendations exclude favorites", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("reading/save", checkout);
+  assert.ok(!(await request("reading/picks")).picks.some(row => row.bookId === checkout.book));
+});
