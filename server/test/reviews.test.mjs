@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { library, checkout } from "./helpers.mjs";
+
+async function setup(t) {
+  const { reader, browser, librarian } = await library(t);
+  const { request: author } = await reader();
+  const values = { book: checkout.book, rating: 5, body: "A good read." };
+  const { id } = await author("reviews/publish", values);
+  const path = "reviews/book/" + values.book;
+  const guest = browser();
+  const find = async (send = guest) => (await send(path)).reviews.find(row => row.id === id);
+  const report = { review: id, reason: "Test report" };
+  return { author, reader, librarian, values, id, find, report, guest };
+}
