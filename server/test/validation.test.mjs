@@ -150,3 +150,4 @@ reject("staff/dismiss", "non-numeric review id", { review: "1", reason: "Spam" }
 reject("reviews/publish", "missing book", {});
 reject("reviews/publish", "blank book", { book: " " });
 reject("reviews/publish", "overlong identifier", { book: "x".repeat(101) });
+reject("reviews/publish", "non-text book identifier", { book: 42 });
