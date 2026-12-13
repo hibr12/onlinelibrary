@@ -96,3 +96,4 @@ check("POST", "reviews/report", "guest", 401);
 check("GET", "staff/reports", "guest", 401);
 check("GET", "staff/reports", "reader", 403);
 check("GET", "staff/reports", "suspended", 403);
+check("GET", "staff/reports", "librarian", 200);
