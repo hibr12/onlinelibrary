@@ -34,3 +34,9 @@ test("revising a rating retains its identifier", async t => {
   assert.equal((await author("reviews/publish", { ...values, rating: 2 })).id, id);
   assert.equal((await find()).rating, 2);
 });
+
+test("star-only contributions are allowed", async t => {
+  const { author, values, find } = await setup(t);
+  await author("reviews/publish", { ...values, body: "" });
+  assert.equal((await find()).body, "");
+});
