@@ -80,3 +80,4 @@ check("GET", "reading/picks", "reader", 200);
 check("GET", "reading/journal", "guest", 401);
 check("GET", "reading/journal", "suspended", 200);
 check("GET", "reading/journal", "reader", 200);
+check("POST", "reading/save", "guest", 401);
