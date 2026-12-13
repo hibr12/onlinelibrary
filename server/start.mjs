@@ -1,3 +1,4 @@
+import { rateLimit } from "express-rate-limit";
 import express from "express";
 import { resolve } from "node:path";
 import { access } from "node:fs/promises";
@@ -18,6 +19,13 @@ app.use((req, res, next) => {
   res.set("Content-Security-Policy", "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
   next();
 });
+app.post(["/api/login", "/api/register", "/api/reset"], rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many attempts. Please try again later." },
+}));
 app.use(api);
 app.use(express.static(dist));
 app.get("/{*path}", (req, res) => {
