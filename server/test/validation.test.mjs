@@ -22,3 +22,4 @@ test("invalid submissions", async t => {
     });
   }
 });
+reject("staff/create", "blank titles", { ...book, title: "  " });
