@@ -17,3 +17,12 @@ test("saved books are private", async t => {
   const other = await reader();
   assert.deepEqual((await other.request("reading/favorites")).favorites, []);
 });
+
+test("removing favorites cannot affect another reader", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("reading/save", checkout);
+  const other = await reader();
+  await other.request("reading/unsave", checkout);
+  assert.equal((await request("reading/favorites")).favorites.length, 1);
+});
