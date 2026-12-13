@@ -127,3 +127,4 @@ reject("reviews/remove", "oversized review id", { review: 2147483648, reason: "S
 reject("reviews/remove", "non-numeric review id", { review: "1", reason: "Spam" });
 reject("reviews/report", "missing review id", { review: undefined, reason: "Spam" });
 reject("reviews/report", "negative review id", { review: -1, reason: "Spam" });
+reject("reviews/report", "zero review id", { review: 0, reason: "Spam" });
