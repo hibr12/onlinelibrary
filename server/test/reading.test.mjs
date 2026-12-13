@@ -9,3 +9,11 @@ test("favorite writes are idempotent", async t => {
   await request("reading/save", checkout);
   assert.equal((await request("reading/favorites")).favorites.length, 1);
 });
+
+test("saved books are private", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("reading/save", checkout);
+  const other = await reader();
+  assert.deepEqual((await other.request("reading/favorites")).favorites, []);
+});
