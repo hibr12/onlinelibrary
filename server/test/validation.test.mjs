@@ -36,3 +36,4 @@ reject("staff/create", "missing source", { ...book, url: undefined });
 reject("staff/edit", "blank titles", { ...book, title: "  " });
 reject("staff/edit", "titles over 200 characters", { ...book, title: "a".repeat(201) });
 reject("staff/edit", "unsupported collections", { ...book, category: "Other" });
+reject("staff/edit", "a non-text author", { ...book, author: 7 });
