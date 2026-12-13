@@ -1,3 +1,4 @@
+import Queue from "./Queue";
 import Inventory from "./Inventory";
 import CatalogEditor from "./CatalogEditor";
 import Circulation from "./Circulation";
@@ -24,6 +25,7 @@ const sections = {
   summary: ["Overview", Summary],
   catalog: ["Manage titles", CatalogEditor],
   inventory: ["Inventory", Inventory],
+  queue: ["Queue", Queue],
 };
 
 export default function Staff({ account }) {
