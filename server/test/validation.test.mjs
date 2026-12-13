@@ -144,3 +144,4 @@ reject("staff/moderate", "non-numeric review id", { review: "1", reason: "Spam" 
 reject("staff/dismiss", "missing review id", { review: undefined, reason: "Spam" });
 reject("staff/dismiss", "negative review id", { review: -1, reason: "Spam" });
 reject("staff/dismiss", "zero review id", { review: 0, reason: "Spam" });
+reject("staff/dismiss", "fractional review id", { review: 1.5, reason: "Spam" });
