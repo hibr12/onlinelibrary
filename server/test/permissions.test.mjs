@@ -64,3 +64,4 @@ check("GET", "staff/queue", "suspended", 403);
 check("GET", "staff/queue", "librarian", 200);
 check("GET", "reservations", "guest", 401);
 check("GET", "reservations", "reader", 200);
+check("GET", "reservations", "suspended", 200);
