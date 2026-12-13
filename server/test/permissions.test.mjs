@@ -45,3 +45,4 @@ check("POST", "staff/suspend", "guest", 401);
 check("POST", "staff/suspend", "reader", 403);
 check("POST", "staff/suspend", "suspended", 403);
 check("POST", "staff/restore", "guest", 401);
+check("POST", "staff/restore", "reader", 403);
