@@ -12,6 +12,12 @@ await db.query("SELECT id FROM availability LIMIT 0");
 const api = createLibraryMiddleware(db);
 const app = express();
 app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  res.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.set("Content-Security-Policy", "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+  next();
+});
 app.use(api);
 app.use(express.static(dist));
 app.get("/{*path}", (req, res) => {
