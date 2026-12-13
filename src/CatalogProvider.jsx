@@ -11,16 +11,18 @@ export default function CatalogProvider({ children }) {
   useEffect(() => {
     let active = true;
     libraryApi("books").then(({ books }) => {
-      if (active) setBooks(books);
+      if (active) { setBooks(books); setError(false); }
     }).catch(() => {
       if (active) setError(true);
     });
     return () => { active = false; };
   }, [key]);
 
-  if (error) return (
+  if (error && !books) return (
     <p role="alert">The catalog could not load. <button onClick={() => window.location.reload()}>Retry</button></p>
   );
   if (!books) return <p role="status">Loading books…</p>;
-  return <CatalogContext.Provider value={books}>{children}</CatalogContext.Provider>;
+  return <CatalogContext.Provider value={books}>
+    {error && <p role="alert">Availability may be outdated. Reload to refresh.</p>}
+    {children}</CatalogContext.Provider>;
 }
