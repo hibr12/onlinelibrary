@@ -71,3 +71,12 @@ test("librarian check-in is reflected on the reader account", async t => {
   assert.deepEqual((await member.request("loans")).loans, []);
   await staff("staff/return", { loan: loan.id }, 404);
 });
+
+test("staff publication appears in the public collection", async t => {
+  const { librarian, browser } = await library(t);
+  const staff = await librarian();
+  const values = { title: "Staff test", category: "Fiction", url: "https://example.org/read", cover: "/book.png" };
+  const { id } = await staff("staff/create", values);
+  const { books } = await browser()("books");
+  assert.equal(books.find(b => b.id === id).title, values.title);
+});
