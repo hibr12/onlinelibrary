@@ -24,3 +24,9 @@ test("zero copies blocks checkout", async t => {
   const { a, item } = await fixture(t, 0);
   await a("loans", item, 409);
 });
+
+test("the last copy cannot be checked out twice", async t => {
+  const { a, b, item } = await fixture(t, 1);
+  await a("loans", item);
+  await b("loans", item, 409);
+});
