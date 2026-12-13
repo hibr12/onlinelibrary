@@ -1,0 +1,21 @@
+import { RequestError, field, readBody } from "./request.mjs";
+
+export async function reading(db, account, req, path) {
+  if (!account) throw new RequestError(401, "Sign in to open your shelf.");
+  if (req.method === "GET" && path === "/reading/history") {
+    const history = await db.query(`
+      SELECT l.id, b.id AS "bookId", b.title, CAST(l.due_date AS text) AS "dueDate",
+        l.returned_at AS "returnedAt" FROM loans l JOIN books b ON b.id = l.book_id
+      WHERE l.account_id = $1 AND l.returned_at IS NOT NULL ORDER BY l.returned_at DESC, l.id DESC`, [account.id]);
+    return { history };
+  }
+
+  throw new RequestError(404, "Unknown reading action.");
+}
+
+async function input(db, req) {
+  const data = await readBody(req);
+  const book = field(data, "book", 100);
+  if (!await db.hasBook(book)) throw new RequestError(404, "Book not found.");
+  return { ...data, book };
+}
