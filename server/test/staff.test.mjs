@@ -19,3 +19,13 @@ test("directory omits authentication material", async t => {
   const id = members.find(m => m.email === member.credentials.email).id;
   assert.deepEqual(Object.keys(members.find(m => m.id === id)).sort(), ["active", "email", "id", "name", "role"]);
 });
+
+test("suspension applies to an existing session", async t => {
+  const { reader, librarian } = await library(t);
+  const staff = await librarian();
+  const member = await reader();
+  const { members } = await staff("staff/members");
+  const id = members.find(m => m.email === member.credentials.email).id;
+  await staff("staff/suspend", { member: id });
+  await member.request("loans", checkout, 403);
+});
