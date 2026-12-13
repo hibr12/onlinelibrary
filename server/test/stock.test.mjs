@@ -54,3 +54,9 @@ test("current borrowers cannot join the queue", async t => {
   await a("loans", item);
   await a("reservations", item, 409);
 });
+
+test("duplicate holds are rejected", async t => {
+  const { a, item } = await fixture(t, 0);
+  await a("reservations", item);
+  await a("reservations", item, 409);
+});
