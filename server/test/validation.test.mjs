@@ -157,3 +157,4 @@ reject("reviews/publish", "negative rating", { ...checkout, rating: -1, body: ""
 reject("reviews/publish", "zero stars", { ...checkout, rating: 0, body: "" });
 reject("reviews/publish", "fractional stars", { ...checkout, rating: 2.5, body: "" });
 reject("reviews/publish", "more than five stars", { ...checkout, rating: 6, body: "" });
+reject("reviews/publish", "numeric text", { ...checkout, rating: "3", body: "" });
