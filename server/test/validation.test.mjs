@@ -29,3 +29,4 @@ reject("staff/create", "a non-text author", { ...book, author: 7 });
 reject("staff/create", "oversized author names", { ...book, author: "a".repeat(151) });
 reject("staff/create", "script source links", { ...book, url: "javascript:alert(1)" });
 reject("staff/create", "malformed HTTPS links", { ...book, url: "https://" });
+reject("staff/create", "plaintext remote covers", { ...book, cover: "http://example.org/a.jpg" });
