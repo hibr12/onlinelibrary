@@ -73,3 +73,4 @@ check("GET", "reading/favorites", "suspended", 200);
 check("GET", "reading/favorites", "reader", 200);
 check("GET", "reading/history", "guest", 401);
 check("GET", "reading/history", "suspended", 200);
+check("GET", "reading/history", "reader", 200);
