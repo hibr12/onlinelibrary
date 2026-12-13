@@ -109,3 +109,4 @@ reject("reading/record", "negative percentages", { ...checkout, progress: -1, no
 reject("reading/record", "over 100 percent", { ...checkout, progress: 101, note: "" });
 reject("reading/record", "fractional progress", { ...checkout, progress: 1.5, note: "" });
 reject("reading/record", "missing progress", { ...checkout, progress: undefined, note: "" });
+reject("reading/record", "boolean progress", { ...checkout, progress: true, note: "" });
