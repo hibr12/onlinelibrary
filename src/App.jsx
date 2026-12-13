@@ -1,3 +1,4 @@
+import Staff from "./components/staff/Staff";
 import CatalogProvider from "./CatalogProvider";
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="/religious" element={<ReligousBooks />} />
             <Route path="/academic" element={<AcademicBooks />} />
             <Route element={<PrivateRoute account={account} />}>
+                <Route path="/staff/:page?" element={<Staff account={account} />} />
               <Route path="/issue" element={<IssueBook />} />
               <Route path="/return" element={<ReturnBook />} />
               <Route path="/payment" element={<PaymentPage />} />

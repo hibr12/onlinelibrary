@@ -44,6 +44,7 @@ export default function Header({ account, onAccount }) {
           <NavLink to="/issue">Loan book</NavLink>
           <NavLink to="/return">Return book</NavLink>
           {account && <NavLink to="/loans">My loans</NavLink>}
+          {account?.role === "librarian" && <NavLink to="/staff">Library desk</NavLink>}
         </nav>
         <form className="library-search" onSubmit={search} role="search">
           <input key={query} name="q" type="search" aria-label="Search books" placeholder="Search books…" defaultValue={query} />
