@@ -23,3 +23,4 @@ test("access policies", async t => {
     });
   }
 });
+check("GET", "staff/summary", "guest", 401);
