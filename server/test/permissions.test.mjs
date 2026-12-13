@@ -1,0 +1,25 @@
+import test from "node:test";
+import { library } from "./helpers.mjs";
+
+// Each route has its own access policy. Exercise it through the actual HTTP server.
+const cases = [];
+function check(method, route, actor, status) {
+  cases.push({ method, route, actor, status });
+}
+
+test("access policies", async t => {
+  const { browser, reader, librarian, db } = await library(t);
+  const suspended = await reader();
+  await db.query("INSERT INTO membership SELECT id, 'suspended' FROM accounts WHERE email = $1", [suspended.credentials.email]);
+  const clients = {
+    guest: browser(),
+    reader: (await reader()).request,
+    suspended: suspended.request,
+    librarian: await librarian(),
+  };
+  for (const { method, route, actor, status } of cases) {
+    await t.test(`${actor} ${method} ${route} → ${status}`, async () => {
+      await clients[actor](route, method === "GET" ? undefined : {}, status);
+    });
+  }
+});
