@@ -1,3 +1,4 @@
+import CatalogProvider from "./CatalogProvider";
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/layout/Header";
@@ -47,24 +48,26 @@ export default function App() {
       <Header account={account} onAccount={updateAccount} />
       <main id="main-content" className="library-main" tabIndex={-1}>
         {sessionError && <p role="alert">{sessionError}</p>}
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login onAccount={updateAccount} />} />
-          <Route path="/register" element={<Register onAccount={updateAccount} />} />
-          <Route path="/forgot-password" element={<ForgotPassword onAccount={updateAccount} />} />
-          <Route path="/books" element={<BookCard />} />
-          <Route path="/books/:id" element={<BookDetails />} />
-          <Route path="/search" element={<BooksList />} />
-          <Route path="/religious" element={<ReligousBooks />} />
-          <Route path="/academic" element={<AcademicBooks />} />
-          <Route element={<PrivateRoute account={account} />}>
-            <Route path="/issue" element={<IssueBook />} />
-            <Route path="/return" element={<ReturnBook />} />
-            <Route path="/payment" element={<PaymentPage />} />
-            <Route path="/loans" element={<IssuedBooksList />} />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <CatalogProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login onAccount={updateAccount} />} />
+            <Route path="/register" element={<Register onAccount={updateAccount} />} />
+            <Route path="/forgot-password" element={<ForgotPassword onAccount={updateAccount} />} />
+            <Route path="/books" element={<BookCard />} />
+            <Route path="/books/:id" element={<BookDetails />} />
+            <Route path="/search" element={<BooksList />} />
+            <Route path="/religious" element={<ReligousBooks />} />
+            <Route path="/academic" element={<AcademicBooks />} />
+            <Route element={<PrivateRoute account={account} />}>
+              <Route path="/issue" element={<IssueBook />} />
+              <Route path="/return" element={<ReturnBook />} />
+              <Route path="/payment" element={<PaymentPage />} />
+              <Route path="/loans" element={<IssuedBooksList />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </CatalogProvider>
       </main>
       <Footer />
     </BrowserRouter>

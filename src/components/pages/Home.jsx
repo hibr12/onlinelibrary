@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiBookOpen, FiCompass, FiFeather, FiLayers } from "react-icons/fi";
-import { catalog } from "../../catalog";
+import { useCatalog } from "../../useCatalog";
 import BookTile from "../books/BookTile";
 import "./Home.css";
 
@@ -10,14 +10,16 @@ const collections = [
   { title: "Religious", description: "Sacred texts and spiritual reading.", to: "/religious", icon: FiBookOpen },
 ];
 
-const featured = [
+const featuredIds = [
   "fiction-dertogada",
   "fiction-crime-and-punishment",
   "academic-general-physics",
   "religious-holy-bible",
-].map((id) => catalog.find((book) => book.id === id));
+];
 
 export default function Home() {
+  const catalog = useCatalog();
+  const featured = featuredIds.map(id => catalog.find(book => book.id === id)).filter(Boolean);
   return (
     <>
       <section className="library-hero" aria-labelledby="hero-title">
