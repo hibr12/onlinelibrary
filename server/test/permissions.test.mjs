@@ -90,3 +90,4 @@ check("GET", "reviews/mine", "suspended", 200);
 check("GET", "reviews/book/fiction-dertogada", "guest", 200);
 check("GET", "reviews/book/fiction-dertogada", "reader", 200);
 check("POST", "reviews/publish", "guest", 401);
+check("POST", "reviews/publish", "suspended", 403);
