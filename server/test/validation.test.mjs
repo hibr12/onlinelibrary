@@ -125,3 +125,4 @@ reject("reviews/remove", "zero review id", { review: 0, reason: "Spam" });
 reject("reviews/remove", "fractional review id", { review: 1.5, reason: "Spam" });
 reject("reviews/remove", "oversized review id", { review: 2147483648, reason: "Spam" });
 reject("reviews/remove", "non-numeric review id", { review: "1", reason: "Spam" });
+reject("reviews/report", "missing review id", { review: undefined, reason: "Spam" });
