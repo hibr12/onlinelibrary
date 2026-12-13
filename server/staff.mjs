@@ -66,6 +66,16 @@ export async function staff(db, account, req, path) {
     return { id };
   }
 
+  if (req.method === "POST" && path === "/staff/edit") {
+    const data = await readBody(req);
+    const id = field(data, "book", 100);
+    const rows = await db.query(`
+      UPDATE books SET title = $1, category = $2, author = $3, url = $4, cover = $5 WHERE id = $6 RETURNING id`,
+      [...metadata(data), id]);
+    if (!rows.length) throw new RequestError(404, "Book not found.");
+    return { id };
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
 
