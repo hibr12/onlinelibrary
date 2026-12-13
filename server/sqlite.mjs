@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { catalog } from "../src/catalog.js";
+import { catalog } from "./catalog.mjs";
 
 export function openSQLite(databasePath = resolve(process.env.HIBR_DATABASE ?? ".library-data/library.sqlite")) {
   if (databasePath !== ":memory:") mkdirSync(dirname(databasePath), { recursive: true, mode: 0o700 });

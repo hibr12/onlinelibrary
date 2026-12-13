@@ -1,4 +1,4 @@
-import { catalog } from "../src/catalog.js";
+import { catalog } from "./catalog.mjs";
 import { openPool, transaction } from "./postgres.mjs";
 
 const pool = openPool();
