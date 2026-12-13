@@ -58,3 +58,12 @@ test("failed registration does not revoke a valid login", async t => {
   await request("register", credentials, 409);
   assert.equal((await request("session")).account.email, credentials.email);
 });
+
+test("profile fields cannot assign librarian privileges", async t => {
+  const { browser } = await library(t);
+  const request = browser();
+  const values = { email: crypto.randomUUID() + "@example.invalid", name: "Reader", password: crypto.randomUUID(), role: "librarian" };
+  await request("register", values);
+  assert.equal((await request("session")).account.role, "reader");
+  await request("staff/summary", undefined, 403);
+});
