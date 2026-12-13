@@ -11,5 +11,19 @@ export async function reservations(db, account, req, path) {
       WHERE r.account_id = $1 ORDER BY r.id`, [account.id]);
     return { reservations };
   }
+  if (req.method === "POST" && path === "/reservations") {
+    if (account.role === "suspended") throw new RequestError(403, "Borrowing is suspended.");
+    const book = field(await readBody(req), "book", 100);
+    if (!await db.hasBook(book)) throw new RequestError(404, "Book not found.");
+    const [rows] = await db.batch([[`
+      INSERT INTO reservations (account_id, book_id, placed)
+      SELECT CAST($1 AS integer), id, $3 FROM availability
+      WHERE id = $2 AND copies <= borrowed + waiting
+        AND NOT EXISTS (SELECT 1 FROM loans WHERE account_id = $1 AND book_id = $2 AND returned_at IS NULL)
+      ON CONFLICT DO NOTHING RETURNING id`, [account.id, book, new Date().toISOString()]]], book);
+    if (!rows.length) throw new RequestError(409, "Only unavailable books you have not borrowed or reserved can be reserved.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown reservation action.");
 }
