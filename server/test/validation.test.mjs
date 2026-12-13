@@ -88,3 +88,4 @@ reject("reservations", "unknown book", { book: "absent" }, 404);
 reject("reservations/cancel", "missing book", {});
 reject("reservations/cancel", "blank book", { book: " " });
 reject("reservations/cancel", "overlong identifier", { book: "x".repeat(101) });
+reject("reservations/cancel", "non-text book identifier", { book: 42 });
