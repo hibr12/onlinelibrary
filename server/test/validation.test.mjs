@@ -65,3 +65,4 @@ reject("register", "oversized passwords", { ...registration, password: "a".repea
 reject("register", "database null bytes", { ...registration, name: "null\0byte" });
 reject("loans", "unknown books", { ...checkout, book: "missing" });
 reject("loans", "missing due date", { book: checkout.book });
+reject("loans", "missing book", { "return date": checkout["return date"] });
