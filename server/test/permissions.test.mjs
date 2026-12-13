@@ -78,3 +78,4 @@ check("GET", "reading/picks", "guest", 401);
 check("GET", "reading/picks", "suspended", 200);
 check("GET", "reading/picks", "reader", 200);
 check("GET", "reading/journal", "guest", 401);
+check("GET", "reading/journal", "suspended", 200);
