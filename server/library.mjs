@@ -1,3 +1,4 @@
+import { staff } from "./staff.mjs";
 import { RequestError, readBody, field } from "./request.mjs";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { openSQLite } from "./sqlite.mjs";
@@ -80,6 +81,7 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
       JOIN sessions ON accounts.id = sessions.account_id
       WHERE sessions.token = $1 AND sessions.expires > $2`, [session(req), Date.now()]) : [];
 
+    if (path.startsWith("/staff/")) return staff(db, account, req, path);
     if (req.method === "GET" && path === "/session") return { account: account ? publicAccount(account) : null };
     if (req.method === "POST" && path === "/logout") {
       await readBody(req);
