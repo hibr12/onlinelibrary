@@ -89,10 +89,10 @@
 .account-action { white-space: nowrap; flex-shrink: 0; }
 .header-error { color: #8b251d; margin: 0 var(--gutter) .7rem; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .header-inner { flex-wrap: wrap; gap: .65rem 1rem; }
-  .nav { order: 3; width: 100%; }
-  .nav a { padding-block: .2rem; }
+  .header .nav { order: 3; width: 100%; }
+  .header .nav a { padding-block: .2rem; }
 }
 @media (max-width: 540px) {
   .header-inner { justify-content: space-between; }
