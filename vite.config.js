@@ -11,6 +11,7 @@ function connectLibrary(server) {
 }
 
 export default defineConfig({
+  server: { fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.library-data/**", "**/*.sqlite*"] } },
   plugins: [
     react(),
     {
