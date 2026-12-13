@@ -93,3 +93,12 @@ test("staff can see report reasons", async t => {
   const { reports } = await (await librarian())("staff/reports");
   assert.ok(reports.some(row => row.id === report.review && row.reason === report.reason));
 });
+
+test("dismissing flags retains the original review", async t => {
+  const { reader, librarian, report, find } = await setup(t);
+  await (await reader()).request("reviews/report", report);
+  const staff = await librarian();
+  await staff("staff/dismiss", report);
+  await staff("staff/moderate", report, 404);
+  assert.ok(await find());
+});
