@@ -65,3 +65,12 @@ available titles outside your saved and borrowed history are suggested.
 Book pages accept one rating per reader. Review text is public without the
 account name or email. Report reasons are visible to staff. Staff can dismiss
 reports or remove the flagged review. Suspended accounts cannot post reviews.
+
+## Deployment notes
+
+The standalone server limits login, registration and password recovery to 30
+requests per client IP in 15 minutes per process. Behind a reverse proxy the
+proxy address is counted unless you configure a trusted proxy boundary. Use
+a shared limiter at the edge for multiple instances. Vite is for local use.
+Set HOST explicitly when binding inside containers. Apply migrations before
+each release and check /api/health before directing traffic to a new server.
