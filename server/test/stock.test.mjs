@@ -67,3 +67,11 @@ test("rank follows reservation order", async t => {
   await a("reservations", item);
   assert.equal((await a("reservations")).reservations[0].rank, 2);
 });
+
+test("cancellation moves the next reader forward", async t => {
+  const { a, b, item } = await fixture(t, 0);
+  await a("reservations", item);
+  await b("reservations", item);
+  await a("reservations/cancel", item);
+  assert.equal((await b("reservations")).reservations[0].rank, 1);
+});
