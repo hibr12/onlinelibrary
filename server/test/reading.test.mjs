@@ -110,3 +110,12 @@ test("private notes cannot be erased by other members", async t => {
   await other.request("reading/erase", checkout);
   assert.equal((await request("reading/journal")).journal.length, 1);
 });
+
+test("erasing a journal removes the saved note", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  const entry = { ...checkout, progress: 75, note: "Private" };
+  await request("reading/record", entry);
+  await request("reading/erase", checkout);
+  assert.deepEqual((await request("reading/journal")).journal, []);
+});
