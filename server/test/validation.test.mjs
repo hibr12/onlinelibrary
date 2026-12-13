@@ -26,3 +26,4 @@ reject("staff/create", "blank titles", { ...book, title: "  " });
 reject("staff/create", "titles over 200 characters", { ...book, title: "a".repeat(201) });
 reject("staff/create", "unsupported collections", { ...book, category: "Other" });
 reject("staff/create", "a non-text author", { ...book, author: 7 });
+reject("staff/create", "oversized author names", { ...book, author: "a".repeat(151) });
