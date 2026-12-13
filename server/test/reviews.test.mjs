@@ -62,3 +62,8 @@ test("other members cannot delete a rating", async t => {
   await (await reader()).request("reviews/remove", { review: id }, 404);
   assert.ok(await find());
 });
+
+test("self-reporting is rejected", async t => {
+  const { author, report } = await setup(t);
+  await author("reviews/report", report, 409);
+});
