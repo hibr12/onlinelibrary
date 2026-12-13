@@ -1,3 +1,4 @@
+import Availability from "./Availability";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowUpRight, FiBookOpen } from "react-icons/fi";
 import { useCatalog } from "../../useCatalog";
@@ -16,6 +17,7 @@ export default function BookDetails() {
         <span className="book-category">{book.category}</span>
         <h1>{book.title}</h1>
         {book.author && <p>{book.author}</p>}
+        <Availability book={book} />
         <div className="details-actions">
           <Link className="button button-primary" to={`/issue?book=${encodeURIComponent(book.id)}`}><FiBookOpen aria-hidden="true" /> Loan book</Link>
           <a className="button button-outline" href={book.url} target="_blank" rel="noreferrer">Open source <FiArrowUpRight aria-hidden="true" /></a>
