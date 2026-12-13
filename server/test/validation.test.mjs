@@ -105,3 +105,4 @@ reject("reading/record", "blank book", { book: " " });
 reject("reading/record", "overlong identifier", { book: "x".repeat(101) });
 reject("reading/record", "non-text book identifier", { book: 42 });
 reject("reading/record", "unknown book", { book: "absent" }, 404);
+reject("reading/record", "negative percentages", { ...checkout, progress: -1, note: "" });
