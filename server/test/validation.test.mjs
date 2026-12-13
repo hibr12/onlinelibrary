@@ -115,3 +115,4 @@ reject("reading/record", "missing note", { ...checkout, progress: 50 });
 reject("reading/record", "long notes", { ...checkout, progress: 50, note: "x".repeat(1001) });
 reject("reading/record", "null bytes in notes", { ...checkout, progress: 50, note: "\0" });
 reject("reading/erase", "missing book", {});
+reject("reading/erase", "blank book", { book: " " });
