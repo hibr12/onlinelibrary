@@ -116,3 +116,8 @@ test("author removal clears pending reports", async t => {
   await author("reviews/remove", report);
   await (await librarian())("staff/dismiss", report, 404);
 });
+
+test("nonexistent book review feeds return 404", async t => {
+  const { guest } = await setup(t);
+  await guest("reviews/book/unknown-title", undefined, 404);
+});
