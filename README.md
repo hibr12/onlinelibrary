@@ -38,3 +38,12 @@ Tests create records. Never use a live database for tests.
 
 Browse the catalog as a guest. Register to borrow or return books, and store
 the recovery code securely. Loans are free demos and sources open externally.
+
+## Librarian access
+
+Register a normal account, then run
+`npm run member:role -- member@example.org librarian` against the same database.
+Verify ownership of the registered address before granting access. Reload to
+see Library desk. Use `reader` in place of `librarian` to revoke privileges.
+Staff can add and edit titles, find members, suspend or restore borrowing,
+view overdue loans and check in books. Suspensions do not prevent returns.
