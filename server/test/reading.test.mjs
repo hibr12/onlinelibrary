@@ -91,3 +91,12 @@ test("journal updates replace previous progress", async t => {
   await request("reading/record", { ...entry, progress: 100 });
   assert.deepEqual((await request("reading/journal")).journal.map(r => r.progress), [100]);
 });
+
+test("private notes cannot be read by other members", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  const entry = { ...checkout, progress: 75, note: "Private" };
+  await request("reading/record", entry);
+  const other = await reader();
+  assert.deepEqual((await other.request("reading/journal")).journal, []);
+});
