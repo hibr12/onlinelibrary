@@ -7,3 +7,8 @@ test("catalog is available to guests", async t => {
   const { books } = await browser()("books");
   assert.ok(books.some(book => book.id === checkout.book && book.title === "DertoGada"));
 });
+
+test("readiness probes the migrated schema", async t => {
+  const { browser } = await library(t);
+  assert.deepEqual(await browser()("health"), { status: "ok" });
+});
