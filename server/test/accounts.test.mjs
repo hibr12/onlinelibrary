@@ -23,3 +23,11 @@ test("email uniqueness ignores case", async t => {
   await guest("register", { ...credentials, email: credentials.email.toUpperCase() }, 409);
   assert.equal((await guest("session")).account, null);
 });
+
+test("invalid passwords cannot start sessions", async t => {
+  const { reader, browser } = await library(t);
+  const { credentials } = await reader();
+  const guest = browser();
+  await guest("login", { ...credentials, password: "wrong" }, 401);
+  assert.equal((await guest("session")).account, null);
+});
