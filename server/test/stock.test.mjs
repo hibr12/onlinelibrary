@@ -37,3 +37,9 @@ test("concurrent checkout cannot oversubscribe a single copy", async t => {
   assert.equal(attempts.filter(r => r.status === "fulfilled").length, 1);
   assert.equal((await a("loans")).loans.length + (await b("loans")).loans.length, 1);
 });
+
+test("stock reduction respects active loans", async t => {
+  const { a, item, stock } = await fixture(t, 1);
+  await a("loans", item);
+  await stock(0, 409);
+});
