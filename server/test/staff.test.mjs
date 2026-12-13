@@ -59,3 +59,15 @@ test("member controls cannot suspend librarians", async t => {
   const { members } = await staff("staff/members");
   await staff("staff/suspend", { member: members.find(m => m.role === "librarian").id }, 409);
 });
+
+test("librarian check-in is reflected on the reader account", async t => {
+  const { reader, librarian } = await library(t);
+  const staff = await librarian();
+  const member = await reader();
+  await member.request("loans", checkout);
+  const { loans } = await staff("staff/loans");
+  const loan = loans.find(l => l.email === member.credentials.email);
+  await staff("staff/return", { loan: loan.id });
+  assert.deepEqual((await member.request("loans")).loans, []);
+  await staff("staff/return", { loan: loan.id }, 404);
+});
