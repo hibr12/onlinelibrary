@@ -42,3 +42,4 @@ reject("staff/edit", "script source links", { ...book, url: "javascript:alert(1)
 reject("staff/edit", "malformed HTTPS links", { ...book, url: "https://" });
 reject("staff/edit", "plaintext remote covers", { ...book, cover: "http://example.org/a.jpg" });
 reject("staff/edit", "parent directory covers", { ...book, cover: "/../private.png" });
+reject("staff/edit", "inline cover markup", { ...book, cover: "data:image/svg+xml,test" });
