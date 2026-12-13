@@ -43,3 +43,8 @@ test("stock reduction respects active loans", async t => {
   await a("loans", item);
   await stock(0, 409);
 });
+
+test("available titles do not accept reservations", async t => {
+  const { a, item } = await fixture(t, 1);
+  await a("reservations", item, 409);
+});
