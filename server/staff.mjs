@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { RequestError, field, readBody } from "./request.mjs";
+import { RequestError, field, readBody, reviewId } from "./request.mjs";
 
 export async function staff(db, account, req, path) {
   if (!account) throw new RequestError(401, "Please log in.");
@@ -108,6 +108,14 @@ export async function staff(db, account, req, path) {
       FROM reservations r JOIN accounts a ON r.account_id = a.id JOIN books b ON r.book_id = b.id
       ORDER BY b.title, r.id`);
     return { reservations };
+  }
+
+  if (req.method === "GET" && path === "/staff/reports") {
+    const reports = await db.query(`
+      SELECT r.id, b.title, r.body, r.rating, f.reason, f.placed
+      FROM reports f JOIN reviews r ON f.review_id = r.id JOIN books b ON b.id = r.book_id
+      ORDER BY f.placed, r.id`);
+    return { reports };
   }
 
   throw new RequestError(404, "Unknown librarian action.");
