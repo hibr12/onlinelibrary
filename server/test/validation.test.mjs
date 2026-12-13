@@ -147,3 +147,4 @@ reject("staff/dismiss", "zero review id", { review: 0, reason: "Spam" });
 reject("staff/dismiss", "fractional review id", { review: 1.5, reason: "Spam" });
 reject("staff/dismiss", "oversized review id", { review: 2147483648, reason: "Spam" });
 reject("staff/dismiss", "non-numeric review id", { review: "1", reason: "Spam" });
+reject("reviews/publish", "missing book", {});
