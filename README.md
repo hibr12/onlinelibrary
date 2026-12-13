@@ -47,3 +47,12 @@ Verify ownership of the registered address before granting access. Reload to
 see Library desk. Use `reader` in place of `librarian` to revoke privileges.
 Staff can add and edit titles, find members, suspend or restore borrowing,
 view overdue loans and check in books. Suspensions do not prevent returns.
+
+### Stock and reservations
+
+Books start with unlimited borrowing. Set a copy count under Library desk →
+Inventory. Zero copies opens a waiting list. A returned copy is held for the
+next reader until checkout or cancellation. Readers can review positions
+under My loans → My reservations. Suspending a reader cancels pending holds.
+Setting stock back to unlimited removes that title’s queue. Staff can check
+pending requests under Queue.
