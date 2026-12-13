@@ -11,7 +11,8 @@
     "db:migrate": "node --env-file-if-exists=.env server/migrate.mjs",
     "db:seed": "node --env-file-if-exists=.env server/seed.mjs",
     "start": "node --env-file-if-exists=.env server/start.mjs",
-    "test": "node --test server/test/*.test.mjs"
+    "test": "node --test server/test/*.test.mjs",
+    "member:role": "node --env-file-if-exists=.env server/role.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",
