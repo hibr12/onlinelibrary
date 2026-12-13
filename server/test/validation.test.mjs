@@ -131,3 +131,4 @@ reject("reviews/report", "zero review id", { review: 0, reason: "Spam" });
 reject("reviews/report", "fractional review id", { review: 1.5, reason: "Spam" });
 reject("reviews/report", "oversized review id", { review: 2147483648, reason: "Spam" });
 reject("reviews/report", "non-numeric review id", { review: "1", reason: "Spam" });
+reject("reviews/report", "missing reason", { review: 1 });
