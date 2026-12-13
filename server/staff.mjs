@@ -21,5 +21,15 @@ export async function staff(db, account, req, path) {
     return { members };
   }
 
+  if (req.method === "POST" && path === "/staff/suspend") {
+    const { member } = await readBody(req);
+    if (!Number.isInteger(member) || member < 1 || member > 2147483647) throw new RequestError(400, "Invalid member.");
+    const rows = await db.query(`
+      INSERT INTO membership (account_id, role) SELECT id, 'suspended' FROM accounts WHERE id = $1
+      ON CONFLICT DO NOTHING RETURNING account_id`, [member]);
+    if (!rows.length) throw new RequestError(409, "Choose an active reader.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
