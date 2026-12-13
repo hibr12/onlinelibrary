@@ -118,6 +118,13 @@ export async function staff(db, account, req, path) {
     return { reports };
   }
 
+  if (req.method === "POST" && path === "/staff/dismiss") {
+    const id = reviewId(await readBody(req));
+    const rows = await db.query("DELETE FROM reports WHERE review_id = $1 RETURNING review_id", [id]);
+    if (!rows.length) throw new RequestError(404, "Report not found.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
 
