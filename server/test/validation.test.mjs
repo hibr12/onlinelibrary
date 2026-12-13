@@ -48,3 +48,4 @@ reject("staff/edit", "missing book identifier", { ...book, book: undefined });
 reject("staff/edit", "unknown book identifier", { ...book, book: "unknown-book" }, 404);
 reject("staff/suspend", "zero member id", { member: 0 });
 reject("staff/suspend", "fractional member id", { member: 1.5 });
+reject("staff/suspend", "overflowing member id", { member: 2147483648 });
