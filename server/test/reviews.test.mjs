@@ -102,3 +102,10 @@ test("dismissing flags retains the original review", async t => {
   await staff("staff/moderate", report, 404);
   assert.ok(await find());
 });
+
+test("moderation removes flagged reviews", async t => {
+  const { reader, librarian, report, find } = await setup(t);
+  await (await reader()).request("reviews/report", report);
+  await (await librarian())("staff/moderate", report);
+  assert.equal(await find(), undefined);
+});
