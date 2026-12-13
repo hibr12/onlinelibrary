@@ -24,6 +24,7 @@ export default function BookDetails({ account }) {
           <a className="button button-outline" href={book.url} target="_blank" rel="noreferrer">Open source <FiArrowUpRight aria-hidden="true" /></a>
         </div>
         {account && <Favorite key={book.id} book={book} />}
+        {account && <Link to={"/shelf/journal?book=" + book.id}>Update reading progress</Link>}
         <Link className="text-action" to="/search">Back to catalog</Link>
       </div>
     </section>
