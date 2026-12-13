@@ -41,5 +41,17 @@ export async function reviews(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/reviews/report") {
+    const data = await readBody(req);
+    const id = reviewId(data);
+    const reason = field(data, "reason", 250);
+    const rows = await db.query(`
+      INSERT INTO reports (review_id, account_id, reason, placed)
+        SELECT id, CAST($2 AS integer), $3, $4 FROM reviews WHERE id = $1 AND account_id <> $2
+      ON CONFLICT DO NOTHING RETURNING review_id`, [id, account.id, reason, new Date().toISOString()]);
+    if (!rows.length) throw new RequestError(409, "Select another reader’s review that you have not reported.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown review action.");
 }
