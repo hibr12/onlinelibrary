@@ -125,6 +125,15 @@ export async function staff(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/staff/moderate") {
+    const id = reviewId(await readBody(req));
+    const rows = await db.query(`
+      DELETE FROM reviews WHERE id = $1 AND EXISTS (SELECT 1 FROM reports WHERE review_id = $1)
+      RETURNING id`, [id]);
+    if (!rows.length) throw new RequestError(404, "Reported review not found.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
 
