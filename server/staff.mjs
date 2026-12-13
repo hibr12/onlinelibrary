@@ -99,6 +99,14 @@ export async function staff(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "GET" && path === "/staff/queue") {
+    const reservations = await db.query(`
+      SELECT r.id, r.placed, b.title, a.name, a.email
+      FROM reservations r JOIN accounts a ON r.account_id = a.id JOIN books b ON r.book_id = b.id
+      ORDER BY b.title, r.id`);
+    return { reservations };
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
 
