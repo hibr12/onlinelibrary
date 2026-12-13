@@ -44,3 +44,4 @@ reject("staff/edit", "plaintext remote covers", { ...book, cover: "http://exampl
 reject("staff/edit", "parent directory covers", { ...book, cover: "/../private.png" });
 reject("staff/edit", "inline cover markup", { ...book, cover: "data:image/svg+xml,test" });
 reject("staff/edit", "missing source", { ...book, url: undefined });
+reject("staff/edit", "missing book identifier", { ...book, book: undefined });
