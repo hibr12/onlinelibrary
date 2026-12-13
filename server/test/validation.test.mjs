@@ -155,3 +155,4 @@ reject("reviews/publish", "unknown book", { book: "absent" }, 404);
 reject("reviews/publish", "missing rating", { ...checkout, rating: undefined, body: "" });
 reject("reviews/publish", "negative rating", { ...checkout, rating: -1, body: "" });
 reject("reviews/publish", "zero stars", { ...checkout, rating: 0, body: "" });
+reject("reviews/publish", "fractional stars", { ...checkout, rating: 2.5, body: "" });
