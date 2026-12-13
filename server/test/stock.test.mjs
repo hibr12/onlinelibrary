@@ -116,3 +116,12 @@ test("staff queue contains the requesting reader", async t => {
   const { account } = await a("session");
   assert.ok((await staff("staff/queue")).reservations.some(r => r.email === account.email));
 });
+
+test("two newly available copies serve both waiting readers", async t => {
+  const { a, b, item, stock } = await fixture(t, 0);
+  await a("reservations", item);
+  await b("reservations", item);
+  await stock(2);
+  await b("loans", item);
+  await a("loans", item);
+});
