@@ -73,3 +73,4 @@ reject("login", "oversized UTF-8 payloads", { name: "ሀ".repeat(1500) }, 413);
 reject("login", "non JSON media", {}, 415, { "Content-Type": "text/plain" });
 reject("login", "cross-site requests", {}, 403, { "sec-fetch-site": "cross-site" });
 reject("staff/stock", "missing book", { copies: 1 });
+reject("staff/stock", "unknown title", { book: "missing", copies: 1 }, 404);
