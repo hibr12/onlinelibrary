@@ -34,3 +34,11 @@ export function field(data, name, maxLength, trim = true) {
   return result;
 }
 
+
+export function reviewId(data) {
+  const { review } = data;
+  if (!Number.isInteger(review) || review < 1 || review > 2147483647) {
+    throw new RequestError(400, "Invalid review number.");
+  }
+  return review;
+}

@@ -1,3 +1,4 @@
+import { reviews } from "./reviews.mjs";
 import { reading } from "./reading.mjs";
 import { reservations } from "./reservations.mjs";
 import { staff } from "./staff.mjs";
@@ -84,6 +85,7 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
       WHERE sessions.token = $1 AND sessions.expires > $2`, [session(req), Date.now()]) : [];
 
     if (path === "/reservations" || path.startsWith("/reservations/")) return reservations(db, account, req, path);
+    if (path.startsWith("/reviews/")) return reviews(db, account, req, path);
     if (path.startsWith("/reading/")) return reading(db, account, req, path);
     if (path.startsWith("/staff/")) return staff(db, account, req, path);
     if (req.method === "GET" && path === "/session") return { account: account ? publicAccount(account) : null };
