@@ -56,3 +56,9 @@ test("deleting a review removes it from public listings", async t => {
   await author("reviews/remove", { review: id });
   assert.equal(await find(), undefined);
 });
+
+test("other members cannot delete a rating", async t => {
+  const { reader, id, find } = await setup(t);
+  await (await reader()).request("reviews/remove", { review: id }, 404);
+  assert.ok(await find());
+});
