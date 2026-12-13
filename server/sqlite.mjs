@@ -54,7 +54,7 @@ export function openSQLite(databasePath = resolve(process.env.HIBR_DATABASE ?? "
 
   return {
     query,
-    books: () => query("SELECT id, title, author, category, cover, url FROM books ORDER BY position, id"),
+    books: () => query("SELECT id, title, author, category, cover, url, copies, borrowed, waiting FROM availability ORDER BY position, id"),
     hasBook: (id) => query("SELECT id FROM books WHERE id = $1", [id]).length > 0,
     batch(statements) {
       db.exec("BEGIN IMMEDIATE");
