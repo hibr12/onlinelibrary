@@ -75,3 +75,4 @@ reject("login", "cross-site requests", {}, 403, { "sec-fetch-site": "cross-site"
 reject("staff/stock", "missing book", { copies: 1 });
 reject("staff/stock", "unknown title", { book: "missing", copies: 1 }, 404);
 reject("staff/stock", "missing copy count", checkout);
+reject("staff/stock", "negative inventory", { ...checkout, copies: -1 });
