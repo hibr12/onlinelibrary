@@ -33,7 +33,13 @@ app.get("/{*path}", (req, res) => {
   else res.sendStatus(404);
 });
 
-const server = app.listen(Number(process.env.PORT ?? 3000), process.env.HOST ?? "127.0.0.1", () => {
+const server = app.listen(Number(process.env.PORT ?? 3000), process.env.HOST ?? "127.0.0.1", async (error) => {
+  if (error) {
+    console.error("Cannot start Hibr Library:", error.code);
+    process.exitCode = 1;
+    await api.close();
+    return;
+  }
   console.log("Hibr Library listening on port", server.address().port);
 });
 for (const signal of ["SIGINT", "SIGTERM"]) {
