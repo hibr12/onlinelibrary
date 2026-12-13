@@ -20,6 +20,8 @@ export default function Members() {
             state.submit("staff/suspend", { member: member.id }, "Borrowing suspended.");
           }
         }}>Suspend borrowing</button>}
+        {member.role === "suspended" && <button disabled={state.busy} onClick={() =>
+          state.submit("staff/restore", { member: member.id }, "Borrowing restored.")}>Restore access</button>}
       </li>
     ))}</ul>
   </>;
