@@ -75,3 +75,10 @@ test("cancellation moves the next reader forward", async t => {
   await a("reservations/cancel", item);
   assert.equal((await b("reservations")).reservations[0].rank, 1);
 });
+
+test("other accounts cannot cancel a hold", async t => {
+  const { a, b, item } = await fixture(t, 0);
+  await a("reservations", item);
+  await b("reservations/cancel", item, 404);
+  assert.equal((await a("reservations")).reservations.length, 1);
+});
