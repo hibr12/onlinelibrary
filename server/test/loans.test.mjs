@@ -23,3 +23,11 @@ test("two readers cannot inspect or return each others loans", async t => {
   await other.request("loans/" + loan.id + "/return", {}, 404);
   assert.deepEqual((await request("loans")).loans, [loan]);
 });
+
+test("an active loan blocks duplicate checkout", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  await request("loans", checkout);
+  await request("loans", checkout, 409);
+  assert.equal((await request("loans")).loans.length, 1);
+});
