@@ -62,3 +62,4 @@ reject("register", "email whitespace", { ...registration, email: "my name@exampl
 reject("register", "empty password", { ...registration, password: "" });
 reject("register", "short passwords", { ...registration, password: "short" });
 reject("register", "oversized passwords", { ...registration, password: "a".repeat(129) });
+reject("register", "database null bytes", { ...registration, name: "null\0byte" });
