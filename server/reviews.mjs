@@ -18,5 +18,21 @@ export async function reviews(db, account, req, path) {
     return { reviews };
   }
 
+  if (req.method === "POST" && path === "/reviews/publish") {
+    if (account.role === "suspended") throw new RequestError(403, "Review posting is suspended.");
+    const data = await readBody(req);
+    const book = field(data, "book", 100);
+    if (!await db.hasBook(book)) throw new RequestError(404, "Book not found.");
+    const { rating } = data;
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new RequestError(400, "Rate from 1 to 5.");
+    const body = data.body === "" ? "" : field(data, "body", 1000);
+    const [review] = await db.query(`
+      INSERT INTO reviews (account_id, book_id, rating, body, updated) VALUES ($1, $2, $3, $4, $5)
+      ON CONFLICT (account_id, book_id) DO UPDATE SET
+        rating = excluded.rating, body = excluded.body, updated = excluded.updated RETURNING id`,
+      [account.id, book, rating, body, new Date().toISOString()]);
+    return { id: review.id };
+  }
+
   throw new RequestError(404, "Unknown review action.");
 }
