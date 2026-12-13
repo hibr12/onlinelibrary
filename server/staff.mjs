@@ -1,4 +1,4 @@
-import { RequestError } from "./request.mjs";
+import { RequestError, field, readBody } from "./request.mjs";
 
 export async function staff(db, account, req, path) {
   if (!account) throw new RequestError(401, "Please log in.");
@@ -13,5 +13,13 @@ export async function staff(db, account, req, path) {
       [new Date().toISOString().slice(0, 10)]);
     return summary;
   }
+  if (req.method === "GET" && path === "/staff/members") {
+    const members = await db.query(`
+      SELECT a.id, a.name, a.email, COALESCE(m.role, 'reader') AS role,
+        CAST((SELECT COUNT(*) FROM loans WHERE account_id = a.id AND returned_at IS NULL) AS integer) AS active
+      FROM accounts a LEFT JOIN membership m ON a.id = m.account_id ORDER BY a.name, a.id`);
+    return { members };
+  }
+
   throw new RequestError(404, "Unknown librarian action.");
 }
