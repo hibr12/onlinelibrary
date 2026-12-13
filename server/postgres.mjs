@@ -31,7 +31,8 @@ export function openPostgres(connectionString) {
     query,
     books: () => query("SELECT id, title, author, category, cover, url, copies, borrowed, waiting FROM availability ORDER BY position, id"),
     hasBook: async (id) => (await query("SELECT id FROM books WHERE id = $1", [id])).length > 0,
-    batch: (statements) => transaction(pool, async (client) => {
+    batch: (statements, bookId) => transaction(pool, async (client) => {
+      if (bookId) await client.query("SELECT id FROM books WHERE id = $1 FOR UPDATE", [bookId]);
       const results = [];
       for (const [sql, values] of statements) {
         results.push((await client.query(sql, values)).rows);
