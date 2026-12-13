@@ -40,3 +40,4 @@ reject("staff/edit", "a non-text author", { ...book, author: 7 });
 reject("staff/edit", "oversized author names", { ...book, author: "a".repeat(151) });
 reject("staff/edit", "script source links", { ...book, url: "javascript:alert(1)" });
 reject("staff/edit", "malformed HTTPS links", { ...book, url: "https://" });
+reject("staff/edit", "plaintext remote covers", { ...book, cover: "http://example.org/a.jpg" });
