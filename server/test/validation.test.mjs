@@ -32,3 +32,4 @@ reject("staff/create", "malformed HTTPS links", { ...book, url: "https://" });
 reject("staff/create", "plaintext remote covers", { ...book, cover: "http://example.org/a.jpg" });
 reject("staff/create", "parent directory covers", { ...book, cover: "/../private.png" });
 reject("staff/create", "inline cover markup", { ...book, cover: "data:image/svg+xml,test" });
+reject("staff/create", "missing source", { ...book, url: undefined });
