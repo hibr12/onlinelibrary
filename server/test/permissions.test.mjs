@@ -27,3 +27,4 @@ check("GET", "staff/summary", "guest", 401);
 check("GET", "staff/summary", "reader", 403);
 check("GET", "staff/summary", "suspended", 403);
 check("GET", "staff/summary", "librarian", 200);
+check("GET", "staff/members", "guest", 401);
