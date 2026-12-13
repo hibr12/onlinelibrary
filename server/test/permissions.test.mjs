@@ -31,3 +31,4 @@ check("GET", "staff/members", "guest", 401);
 check("GET", "staff/members", "reader", 403);
 check("GET", "staff/members", "suspended", 403);
 check("GET", "staff/members", "librarian", 200);
+check("GET", "staff/loans", "guest", 401);
