@@ -71,3 +71,4 @@ check("POST", "reservations/cancel", "guest", 401);
 check("GET", "reading/favorites", "guest", 401);
 check("GET", "reading/favorites", "suspended", 200);
 check("GET", "reading/favorites", "reader", 200);
+check("GET", "reading/history", "guest", 401);
