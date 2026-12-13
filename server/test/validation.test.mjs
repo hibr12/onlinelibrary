@@ -137,3 +137,4 @@ reject("reviews/report", "oversized reason", { review: 1, reason: "x".repeat(251
 reject("reviews/report", "binary null in reason", { review: 1, reason: "\0" });
 reject("staff/moderate", "missing review id", { review: undefined, reason: "Spam" });
 reject("staff/moderate", "negative review id", { review: -1, reason: "Spam" });
+reject("staff/moderate", "zero review id", { review: 0, reason: "Spam" });
