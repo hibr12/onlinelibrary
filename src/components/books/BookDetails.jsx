@@ -1,10 +1,11 @@
+import Favorite from "../reading/Favorite";
 import Availability from "./Availability";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowUpRight, FiBookOpen } from "react-icons/fi";
 import { useCatalog } from "../../useCatalog";
 import NotFound from "../pages/NotFound";
 
-export default function BookDetails() {
+export default function BookDetails({ account }) {
   const catalog = useCatalog();
   const { id } = useParams();
   const book = catalog.find((entry) => entry.id === id);
@@ -22,6 +23,7 @@ export default function BookDetails() {
           <Link className="button button-primary" to={`/issue?book=${encodeURIComponent(book.id)}`}><FiBookOpen aria-hidden="true" /> Loan book</Link>
           <a className="button button-outline" href={book.url} target="_blank" rel="noreferrer">Open source <FiArrowUpRight aria-hidden="true" /></a>
         </div>
+        {account && <Favorite key={book.id} book={book} />}
         <Link className="text-action" to="/search">Back to catalog</Link>
       </div>
     </section>

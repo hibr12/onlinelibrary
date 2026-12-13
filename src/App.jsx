@@ -58,7 +58,7 @@ export default function App() {
             <Route path="/register" element={<Register onAccount={updateAccount} />} />
             <Route path="/forgot-password" element={<ForgotPassword onAccount={updateAccount} />} />
             <Route path="/books" element={<BookCard />} />
-            <Route path="/books/:id" element={<BookDetails />} />
+            <Route path="/books/:id" element={<BookDetails account={account} />} />
             <Route path="/search" element={<BooksList />} />
             <Route path="/religious" element={<ReligousBooks />} />
             <Route path="/academic" element={<AcademicBooks />} />
