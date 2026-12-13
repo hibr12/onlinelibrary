@@ -24,6 +24,12 @@ export async function reading(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/reading/unsave") {
+    const { book } = await input(db, req);
+    await db.query("DELETE FROM favorites WHERE account_id = $1 AND book_id = $2", [account.id, book]);
+    return {};
+  }
+
   throw new RequestError(404, "Unknown reading action.");
 }
 
