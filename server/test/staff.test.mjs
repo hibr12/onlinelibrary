@@ -80,3 +80,13 @@ test("staff publication appears in the public collection", async t => {
   const { books } = await browser()("books");
   assert.equal(books.find(b => b.id === id).title, values.title);
 });
+
+test("edits keep the same catalog reference", async t => {
+  const { librarian, browser } = await library(t);
+  const staff = await librarian();
+  const values = { title: "Staff test", category: "Fiction", url: "https://example.org/read", cover: "/book.png" };
+  const { id } = await staff("staff/create", values);
+  await staff("staff/edit", { ...values, title: "Revised", book: id });
+  const { books } = await browser()("books");
+  assert.equal(books.find(b => b.id === id).title, "Revised");
+});
