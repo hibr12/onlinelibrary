@@ -25,5 +25,14 @@ export async function reservations(db, account, req, path) {
     return {};
   }
 
+  if (req.method === "POST" && path === "/reservations/cancel") {
+    const book = field(await readBody(req), "book", 100);
+    const [rows] = await db.batch([[
+      "DELETE FROM reservations WHERE account_id = $1 AND book_id = $2 RETURNING id", [account.id, book],
+    ]], book);
+    if (!rows.length) throw new RequestError(404, "Reservation not found.");
+    return {};
+  }
+
   throw new RequestError(404, "Unknown reservation action.");
 }
