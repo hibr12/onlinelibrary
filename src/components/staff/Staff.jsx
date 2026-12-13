@@ -1,3 +1,4 @@
+import Members from "./Members";
 import { Link, useParams } from "react-router-dom";
 import { useResource } from "../../useResource";
 import Feedback from "../Feedback";
@@ -15,6 +16,7 @@ function Summary() {
 }
 
 const sections = {
+  members: ["Members", Members],
   summary: ["Overview", Summary],
 };
 
