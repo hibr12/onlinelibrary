@@ -83,3 +83,4 @@ reject("staff/stock", "numeric strings", { ...checkout, copies: "5" });
 reject("reservations", "missing book", {});
 reject("reservations", "blank book", { book: " " });
 reject("reservations", "overlong identifier", { book: "x".repeat(101) });
+reject("reservations", "non-text book identifier", { book: 42 });
