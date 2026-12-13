@@ -1,3 +1,4 @@
+import { RequestError, readBody, field } from "./request.mjs";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { openSQLite } from "./sqlite.mjs";
 import { openPostgres } from "./postgres.mjs";
@@ -8,42 +9,6 @@ const digest = (value) => createHash("sha256").update(value).digest("hex");
 const newToken = () => randomBytes(32).toString("hex");
 const sessionAge = 7 * 24 * 60 * 60;
 const today = () => new Date().toISOString().slice(0, 10);
-
-class RequestError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-async function readBody(req) {
-  if (req.headers["content-type"]?.split(";")[0] !== "application/json") {
-    throw new RequestError(415, "Expected JSON.");
-  }
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of req) {
-    size += chunk.length;
-    if (size > 4096) throw new RequestError(413, "Request is too large.");
-    chunks.push(chunk);
-  }
-  try {
-    const data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    if (data && typeof data === "object" && !Array.isArray(data)) return data;
-  } catch {
-    // Malformed request bodies receive the same response.
-  }
-  throw new RequestError(400, "Invalid request.");
-}
-
-function field(data, name, maxLength, trim = true) {
-  const value = typeof data[name] === "string" ? data[name] : "";
-  const result = trim ? value.trim() : value;
-  if (result.includes("\0") || !result.trim() || result.length > maxLength) {
-    throw new RequestError(400, `Enter a valid ${name}.`);
-  }
-  return result;
-}
 
 function newPassword(data) {
   const password = field(data, "password", 128, false);
@@ -66,7 +31,7 @@ async function passwordMatches(password, stored) {
 }
 
 function publicAccount(account) {
-  return { name: account.name, email: account.email };
+  return { name: account.name, email: account.email, role: account.role ?? "reader" };
 }
 
 export function createLibraryMiddleware(db = process.env.DATABASE_URL
@@ -110,7 +75,8 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
     if (req.method === "GET" && path === "/books") return { books: await db.books() };
 
     const [account] = session(req) ? await db.query(`
-      SELECT accounts.id, accounts.name, accounts.email FROM accounts
+      SELECT accounts.id, accounts.name, accounts.email, membership.role FROM accounts
+      LEFT JOIN membership ON membership.account_id = accounts.id
       JOIN sessions ON accounts.id = sessions.account_id
       WHERE sessions.token = $1 AND sessions.expires > $2`, [session(req), Date.now()]) : [];
 
@@ -133,11 +99,11 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
           VALUES ($1, $2, $3, $4) ON CONFLICT (email) DO NOTHING`,
           [name, email, password, digest(recoveryCode)]],
       ]);
-      return { account: { name, email }, recoveryCode };
+      return { account: { name, email, role: "reader" }, recoveryCode };
     }
     if (req.method === "POST" && path === "/login") {
       const data = await readBody(req);
-      const [user] = await db.query("SELECT * FROM accounts WHERE email = $1", [field(data, "email", 254).toLowerCase()]);
+      const [user] = await db.query("SELECT accounts.*, membership.role FROM accounts LEFT JOIN membership ON account_id = accounts.id WHERE email = $1", [field(data, "email", 254).toLowerCase()]);
       const matches = await passwordMatches(field(data, "password", 128, false), user?.password ?? dummyPassword);
       if (!matches || !user) throw new RequestError(401, "Email or password is incorrect.");
       await signIn(req, res, user.email, user.password);
@@ -170,6 +136,7 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
         return { loans };
       }
       const data = await readBody(req);
+      if (account.role === "suspended") throw new RequestError(403, "Borrowing is suspended. Contact the library.");
       const bookId = field(data, "book", 100);
       const dueDate = field(data, "return date", 10);
       const date = new Date(dueDate);

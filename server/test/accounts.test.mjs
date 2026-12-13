@@ -5,7 +5,7 @@ import { library } from "./helpers.mjs";
 test("registration establishes a session without disclosing hashes", async t => {
   const { reader } = await library(t);
   const { request, credentials: { name, email } } = await reader();
-  assert.deepEqual(await request("session"), { account: { name, email } });
+  assert.deepEqual(await request("session"), { account: { name, email, role: "reader" } });
 });
 
 test("logout revokes access and permits a fresh login", async t => {
