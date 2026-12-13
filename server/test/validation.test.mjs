@@ -1,0 +1,24 @@
+import test from "node:test";
+import { library, checkout } from "./helpers.mjs";
+
+const book = {
+  book: checkout.book, title: "New title", category: "Fiction",
+  url: "https://example.org/read", cover: "/cover.jpg", author: "Writer",
+};
+const registration = { name: "Reader", email: "reader@example.invalid", password: "valid-password" };
+const cases = [];
+function reject(route, reason, data, status = 400, headers) {
+  cases.push({ route, reason, data, status, headers });
+}
+
+test("invalid submissions", async t => {
+  const { librarian, reader } = await library(t);
+  const staff = await librarian();
+  const member = (await reader()).request;
+  for (const { route, reason, data, status, headers } of cases) {
+    await t.test(route + " rejects " + reason, async () => {
+      const send = route.startsWith("staff/") ? staff : member;
+      await send(route, data, status, headers);
+    });
+  }
+});
