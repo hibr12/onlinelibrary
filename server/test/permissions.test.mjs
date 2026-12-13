@@ -50,3 +50,4 @@ check("POST", "staff/restore", "suspended", 403);
 check("POST", "staff/return", "guest", 401);
 check("POST", "staff/return", "reader", 403);
 check("POST", "staff/return", "suspended", 403);
+check("GET", "loans", "guest", 401);
