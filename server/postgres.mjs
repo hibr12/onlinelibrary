@@ -21,3 +21,23 @@ export async function transaction(pool, operation) {
     client.release();
   }
 }
+
+export function openPostgres(connectionString) {
+  const pool = openPool(connectionString);
+  async function query(sql, values) {
+    return (await pool.query(sql, values)).rows;
+  }
+  return {
+    query,
+    books: () => query("SELECT id, title, author, category, cover, url FROM books ORDER BY position, id"),
+    hasBook: async (id) => (await query("SELECT id FROM books WHERE id = $1", [id])).length > 0,
+    batch: (statements) => transaction(pool, async (client) => {
+      const results = [];
+      for (const [sql, values] of statements) {
+        results.push((await client.query(sql, values)).rows);
+      }
+      return results;
+    }),
+    close: () => pool.end(),
+  };
+}
