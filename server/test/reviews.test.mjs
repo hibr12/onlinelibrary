@@ -74,3 +74,9 @@ test("duplicate reports are refused", async t => {
   await request("reviews/report", report);
   await request("reviews/report", report, 409);
 });
+
+test("reporting preserves public access until moderation", async t => {
+  const { reader, report, find } = await setup(t);
+  await (await reader()).request("reviews/report", report);
+  assert.ok(await find());
+});
