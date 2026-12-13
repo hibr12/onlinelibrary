@@ -117,3 +117,4 @@ reject("reading/record", "null bytes in notes", { ...checkout, progress: 50, not
 reject("reading/erase", "missing book", {});
 reject("reading/erase", "blank book", { book: " " });
 reject("reading/erase", "overlong identifier", { book: "x".repeat(101) });
+reject("reading/erase", "non-text book identifier", { book: 42 });
