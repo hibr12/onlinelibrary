@@ -133,3 +133,4 @@ reject("reviews/report", "oversized review id", { review: 2147483648, reason: "S
 reject("reviews/report", "non-numeric review id", { review: "1", reason: "Spam" });
 reject("reviews/report", "missing reason", { review: 1 });
 reject("reviews/report", "blank reason", { review: 1, reason: " " });
+reject("reviews/report", "oversized reason", { review: 1, reason: "x".repeat(251) });
