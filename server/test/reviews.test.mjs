@@ -80,3 +80,9 @@ test("reporting preserves public access until moderation", async t => {
   await (await reader()).request("reviews/report", report);
   assert.ok(await find());
 });
+
+test("staff cannot moderate unreported content", async t => {
+  const { librarian, report, find } = await setup(t);
+  await (await librarian())("staff/moderate", report, 404);
+  assert.ok(await find());
+});
