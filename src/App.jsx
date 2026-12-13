@@ -1,3 +1,4 @@
+import Shelf from "./components/reading/Shelf";
 import Reservations from "./components/bookIssue/Reservations";
 import Staff from "./components/staff/Staff";
 import CatalogProvider from "./CatalogProvider";
@@ -67,6 +68,7 @@ export default function App() {
               <Route path="/return" element={<ReturnBook />} />
               <Route path="/payment" element={<PaymentPage />} />
               <Route path="/loans" element={<IssuedBooksList />} />
+                <Route path="/shelf/:tab?" element={<Shelf />} />
                 <Route path="/reservations" element={<Reservations />} />
             </Route>
             <Route path="*" element={<NotFound />} />
