@@ -44,3 +44,10 @@ test("reset rotates the recovery code and revokes all sessions", async t => {
   await request("login", credentials, 401);
   await request("login", reset);
 });
+
+test("expired tokens stop authenticating even before cleanup", async t => {
+  const { reader, db } = await library(t);
+  const { credentials, request } = await reader();
+  await db.query("UPDATE sessions SET expires = 0 WHERE account_id IN (SELECT id FROM accounts WHERE email = $1)", [credentials.email]);
+  assert.equal((await request("session")).account, null);
+});
