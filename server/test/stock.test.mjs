@@ -82,3 +82,13 @@ test("other accounts cannot cancel a hold", async t => {
   await b("reservations/cancel", item, 404);
   assert.equal((await a("reservations")).reservations.length, 1);
 });
+
+test("returns release a copy to the first waiting reader", async t => {
+  const { a, b, item, checkIn } = await fixture(t, 1);
+  await a("loans", item);
+  await b("reservations", item);
+  await checkIn();
+  await a("loans", item, 409);
+  await b("loans", item);
+  assert.deepEqual((await b("reservations")).reservations, []);
+});
