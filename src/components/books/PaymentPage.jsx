@@ -1,3 +1,4 @@
+import Reserve from "../bookIssue/Reserve";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useCatalog } from "../../useCatalog";
@@ -39,6 +40,7 @@ export default function PaymentPage() {
           <Link to={`/issue?book=${encodeURIComponent(book.id)}`}>Choose a different book</Link>
         </form>
       ) : <Link to="/issue">Choose a book to continue</Link>}
+      {book?.copies != null && <Reserve book={book} />}
     </section>
   );
 }
