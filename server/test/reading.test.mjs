@@ -72,3 +72,13 @@ test("returned titles appear only in the borrower history", async t => {
   assert.equal((await request("reading/history")).history[0].bookId, checkout.book);
   assert.deepEqual((await (await reader()).request("reading/history")).history, []);
 });
+
+test("journal entries retain notes and progress", async t => {
+  const { reader } = await library(t);
+  const { request } = await reader();
+  const entry = { ...checkout, progress: 75, note: "Private" };
+  await request("reading/record", entry);
+  const [row] = (await request("reading/journal")).journal;
+  assert.equal(row.note, entry.note);
+  assert.equal(row.progress, entry.progress);
+});
