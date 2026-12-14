@@ -74,7 +74,8 @@ export function createLibraryMiddleware(db = process.env.DATABASE_URL
     }
 
     if (req.method === "GET" && path === "/health") {
-      await db.query("SELECT a.id FROM accounts a, availability b, reviews r, journal j, favorites f, reports p, membership m, sessions s LIMIT 0");
+      await db.query(`SELECT 1 FROM accounts, sessions, books, availability, loans,
+        membership, inventory, reservations, favorites, journal, reviews, reports LIMIT 0`);
       return { status: "ok" };
     }
     if (req.method === "GET" && path === "/books") return { books: await db.books() };

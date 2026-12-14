@@ -7,9 +7,18 @@ project root.
 ## PostgreSQL setup
 
 Create a dedicated empty PostgreSQL database. Copy `.env.example` to `.env` and
-set DATABASE_URL locally, or inject it through your hosting environment.
-Use a verified TLS connection for hosted databases. Never put credentials in
-a VITE_ variable, commit them or paste them into chat.
+set DATABASE_URL to the connection URL for that database. For a local
+installation, create a PostgreSQL login role and database (for example,
+`hibr_app` owning `hibr`), then set the role's password in `.env`. The sample
+URL uses port 5432; change the host or port to match your PostgreSQL server.
+URL-encode any reserved characters in the password. For hosted databases, use
+the provider's verified TLS connection URL. Never put credentials in a VITE_
+variable, commit `.env`, or paste credentials into chat.
+
+On Windows, run `Copy-Item .env.example .env` from the project root and edit
+`.env` locally. `npm start` and the Vite config load this project-root file.
+`DATABASE_URL` is required for PostgreSQL; `HOST` and `PORT` are optional and
+default to `127.0.0.1` and `3000`.
 
 Run these commands against the selected database before starting the app.
 
@@ -23,6 +32,10 @@ Migrations are ordered and transactional. Seeding adds missing books without
 overwriting existing records. The Vite dev server and preview share the same
 API. Without DATABASE_URL they use local SQLite at .library-data/library.sqlite
 (or HIBR_DATABASE). Switching databases does not transfer accounts or loans.
+The PostgreSQL migration set currently contains 11 ordered files covering
+accounts/sessions, books, loans, membership, inventory, reservations,
+availability, favorites, journal, reviews, and reports. The standalone server
+checks that the complete schema is present before it listens.
 
 ## Standalone server
 

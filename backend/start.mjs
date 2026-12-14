@@ -3,14 +3,28 @@ import express from "express";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { access } from "node:fs/promises";
+import { loadEnvFile } from "node:process";
 import { createLibraryMiddleware } from "./library.mjs";
 import { openPostgres } from "./postgres.mjs";
+
+try {
+  loadEnvFile(new URL("../.env", import.meta.url));
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 
 const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 const index = resolve(dist, "index.html");
 await access(index);
 const db = openPostgres();
-await db.query("SELECT id FROM availability LIMIT 0");
+try {
+  await db.query(`SELECT 1 FROM accounts, sessions, books, availability, loans,
+    membership, inventory, reservations, favorites, journal, reviews, reports LIMIT 0`);
+} catch (error) {
+  await db.close();
+  console.error("PostgreSQL startup check failed. Verify DATABASE_URL, then run npm run db:migrate and npm run db:seed.");
+  throw error;
+}
 const api = createLibraryMiddleware(db);
 const app = express();
 app.disable("x-powered-by");
