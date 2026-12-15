@@ -10,7 +10,7 @@
     "preview": "vite preview --config frontend/vite.config.js",
     "db:migrate": "node --env-file-if-exists=.env backend/migrate.mjs",
     "db:seed": "node --env-file-if-exists=.env backend/seed.mjs",
-    "start": "node --env-file-if-exists=.env backend/start.mjs",
+    "start": "node backend/start.mjs",
     "test": "node --test backend/test/*.test.mjs",
     "member:role": "node --env-file-if-exists=.env backend/role.mjs"
   },

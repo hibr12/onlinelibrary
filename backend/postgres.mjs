@@ -2,7 +2,7 @@ import { Pool } from "pg";
 
 export function openPool(connectionString = process.env.DATABASE_URL) {
   if (!connectionString?.trim()) {
-    throw new Error("DATABASE_URL is required. Copy .env.example to .env and set the PostgreSQL connection URL.");
+    throw new Error("DATABASE_URL is required. Set it in the project-root .env to your PostgreSQL connection URL.");
   }
   const pool = new Pool({ connectionString, connectionTimeoutMillis: 5000, max: 10 });
   pool.on("error", (error) => console.error("PostgreSQL connection error", error.code));
