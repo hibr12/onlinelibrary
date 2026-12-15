@@ -6,6 +6,7 @@ import { access } from "node:fs/promises";
 import { loadEnvFile } from "node:process";
 import { createLibraryMiddleware } from "./library.mjs";
 import { openPostgres } from "./postgres.mjs";
+import { openSQLite } from "./sqlite.mjs";
 
 try {
   loadEnvFile(new URL("../.env", import.meta.url));
@@ -16,13 +17,18 @@ try {
 const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
 const index = resolve(dist, "index.html");
 await access(index);
-const db = openPostgres();
+const connectionString = process.env.DATABASE_URL?.trim();
+const db = connectionString ? openPostgres(connectionString) : openSQLite();
 try {
   await db.query(`SELECT 1 FROM accounts, sessions, books, availability, loans,
     membership, inventory, reservations, favorites, journal, reviews, reports LIMIT 0`);
 } catch (error) {
   await db.close();
-  console.error("PostgreSQL startup check failed. Verify DATABASE_URL, then run npm run db:migrate and npm run db:seed.");
+  if (connectionString) {
+    console.error("PostgreSQL startup check failed. Verify DATABASE_URL, then run npm run db:migrate and npm run db:seed.");
+  } else {
+    console.error("SQLite startup check failed. Verify HIBR_DATABASE and the local database file.");
+  }
   throw error;
 }
 const api = createLibraryMiddleware(db);

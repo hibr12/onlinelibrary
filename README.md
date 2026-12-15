@@ -31,9 +31,11 @@ npm run dev
 ```
 
 Migrations are ordered and transactional. Seeding adds missing books without
-overwriting existing records. The Vite dev server and preview share the same
-API. Without DATABASE_URL they use local SQLite at .library-data/library.sqlite
-(or HIBR_DATABASE). Switching databases does not transfer accounts or loans.
+overwriting existing records. The backend, Vite dev server, and preview share
+the same API. Without DATABASE_URL they use local SQLite at
+.library-data/library.sqlite (or HIBR_DATABASE). Switching databases does not
+transfer accounts or loans. A configured but unreachable PostgreSQL database
+does not silently fall back to SQLite.
 The PostgreSQL migration set currently contains 11 ordered files covering
 accounts/sessions, books, loans, membership, inventory, reservations,
 availability, favorites, journal, reviews, and reports. The standalone server
@@ -41,10 +43,11 @@ checks that the complete schema is present before it listens.
 
 ## Standalone server
 
-Run `npm run build` followed by `npm start` with DATABASE_URL configured.
-The server serves dist and /api together. HOST defaults to 127.0.0.1 and
-PORT to 3000. Use a trusted TLS reverse proxy for public deployments and
-forward X-Forwarded-Proto. GET /api/health checks database connectivity.
+Run `npm run build` followed by `npm start`. The server serves dist and /api
+together, using PostgreSQL when DATABASE_URL is configured and SQLite
+otherwise. HOST defaults to 127.0.0.1 and PORT to 3000. Use a trusted TLS
+reverse proxy for public deployments and forward X-Forwarded-Proto.
+GET /api/health checks database connectivity.
 
 ## Checks
 
